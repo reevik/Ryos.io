@@ -79,6 +79,7 @@ permalink: /paw/
     /* ---- cards & grid ---- */
     .grid { display: grid; gap: var(--gap); margin-bottom: var(--gap); }
     .card { background: var(--card); border-radius: var(--radius); overflow: hidden; position: relative; }
+    main > .card { margin-bottom: var(--gap); }   /* cards outside a .grid get the same gap */
     .card--soft { background: var(--card-soft); }
     .card--night { background: var(--night); color: #f4f4f5; }
 
