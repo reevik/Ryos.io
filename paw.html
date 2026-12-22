@@ -13,7 +13,7 @@ permalink: /paw/
   <link rel="icon" type="image/png" href="{{ '/images/paw/icon.png' | relative_url }}">
   <meta property="og:title" content="Paw · The agentic terminal multiplexer">
   <meta property="og:description" content="One terminal for your shell and your agents. Free and open source for macOS.">
-  <meta property="og:image" content="{{ '/images/paw/screenshot.webp' | absolute_url }}">
+  <meta property="og:image" content="{{ '/images/paw/factories.webp' | absolute_url }}">
   <!-- Self-contained on purpose: system fonts, inline CSS and our own images,
        so a visit sends nothing to a third party. -->
   <style>
@@ -111,8 +111,7 @@ permalink: /paw/
       -webkit-mask-composite: xor; mask-composite: exclude; opacity: .55;
     }
     .hero__visual img {
-      width: 125%; max-width: none; border-radius: 12px;
-      box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06);
+      width: 125%; max-width: none;   /* the image carries its own window shadow */
     }
 
     /* ---- statement with rotating word ---- */
@@ -248,7 +247,7 @@ permalink: /paw/
         <p class="hero__meta">Free &amp; open source · MIT · Universal app for Apple&nbsp;silicon and Intel</p>
       </div>
       <div class="card hero__visual" aria-hidden="true">
-        <img src="{{ '/images/paw/screenshot.webp' | relative_url }}" alt="" width="2000" height="1224">
+        <img src="{{ '/images/paw/factories.webp' | relative_url }}" alt="" width="2000" height="1227">
       </div>
     </section>
 
@@ -378,7 +377,7 @@ permalink: /paw/
         </ul>
       </div>
 
-      <img class="night__shot" src="{{ '/images/paw/factories.webp' | relative_url }}" alt="A factory in Paw: its nodes as a graph with a loop back to the start, a wait node's checks beside it, and the run's timeline below" width="2000" height="1227" loading="lazy">
+      <img class="night__shot" src="{{ '/images/paw/layout.webp' | relative_url }}" alt="An unlocked factory graph: a box moved down, a line routed with two right angles, then undone and redone" width="960" height="559" loading="lazy">
       <a class="night__link" href="https://github.com/reevik/Paw/blob/main/docs/factories.md">Read the factory format →</a>
     </section>
 
