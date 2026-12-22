@@ -122,6 +122,40 @@ permalink: /paw/
     .rotor > span.is-on { opacity: 1; transform: none; filter: none; }
     .statement p { margin: 26px 0 0; max-width: 34em; color: #4d4d52; font-size: 19px; }
 
+    /* ---- real UI spotlight ---- */
+    .spot { padding: 64px 48px 0; margin-bottom: var(--gap); }
+    .spot__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: end; }
+    .spot h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.1; }
+    .spot__lead { margin: 22px 0 0; color: #4d4d52; font-size: 18px; max-width: 34em; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .chips li { font: 13px/1 var(--mono); padding: 8px 12px; border-radius: 999px; background: var(--page); color: #3a3a3f; }
+    .chips .chips__label { background: none; padding-left: 0; color: var(--muted); }
+    .spot__shot { margin: 28px -24px 0; width: calc(100% + 48px); max-width: none; }
+
+    /* ---- white-backed screenshots and the terminal mock ---- */
+    .feature__media.feature__media--light { background: #fff; padding: 8px 8px 0; aspect-ratio: 16 / 9.8; }
+    .feature__media.feature__media--light img { box-shadow: none; border-radius: 0; object-fit: contain; object-position: center bottom; }
+
+    .term { width: 100%; height: 100%; background: #1c1b19; border-radius: 10px 10px 0 0; box-shadow: 0 20px 50px rgba(0,0,0,.5); display: flex; flex-direction: column; overflow: hidden; font: 12.5px/1.65 var(--mono); color: #d7d4cc; }
+    .term__bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid #2c2b28; flex: none; }
+    .term__bar i { width: 10px; height: 10px; border-radius: 50%; }
+    .term__bar i:nth-child(1) { background: #ff5f57; } .term__bar i:nth-child(2) { background: #febc2e; } .term__bar i:nth-child(3) { background: #28c840; }
+    .term__tab { margin-left: 14px; font-size: 11.5px; color: #a9a59b; display: flex; align-items: center; gap: 6px; }
+    .term__tab::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3fb950; }
+    .term__body { position: relative; flex: 1; }
+    .term__frame { position: absolute; inset: 0; padding: 14px 18px; display: flex; flex-direction: column; opacity: 0; animation: term 12s infinite; white-space: pre; overflow: hidden; }
+    .term__frame:nth-child(2) { animation-delay: 4s; padding: 0; }
+    .term__frame:nth-child(3) { animation-delay: 8s; }
+    @keyframes term { 0%, 2% { opacity: 0; } 5%, 31% { opacity: 1; } 34%, 100% { opacity: 0; } }
+    .t-dim { color: #77736a; } .t-acc { color: #e8834f; } .t-ok { color: #7ee2a8; } .t-k { color: #c792ea; } .t-s { color: #c3e88d; } .t-f { color: #82aaff; }
+    .t-prompt { margin-top: auto; border: 1px solid #3a3833; border-radius: 8px; padding: 6px 10px; color: #77736a; }
+    .vim { flex: 1; display: flex; flex-direction: column; padding: 10px 0 0; }
+    .vim__lines { flex: 1; padding: 0 14px; }
+    .vim__lines b { display: inline-block; width: 2.2em; color: #5c5a53; font-weight: 400; text-align: right; margin-right: 1em; }
+    .vim__status { display: flex; gap: 12px; background: #2c2b28; padding: 2px 14px; color: #a9a59b; }
+    .vim__status .mode { background: #e8834f; color: #1c1b19; padding: 0 8px; margin-left: -14px; font-weight: 600; }
+    .vim__cmd { padding: 2px 14px 6px; }
+
     /* ---- feature cards ---- */
     .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .feature { display: flex; flex-direction: column; }
@@ -184,7 +218,10 @@ permalink: /paw/
     .reveal.is-in { opacity: 1; transform: none; }
 
     @media (max-width: 960px) {
-      .hero, .features, .factory { grid-template-columns: minmax(0, 1fr); }
+      .hero, .features, .factory, .spot__head { grid-template-columns: minmax(0, 1fr); }
+      .spot__head { gap: 24px; }
+      .spot { padding: 48px 28px 0; }
+      .spot__shot { margin: 24px -16px 0; width: calc(100% + 32px); }
       .hero__intro { min-height: 0; padding: 48px 28px 36px; }
       .hero__visual { padding: 40px 0 0 28px; }
       .minis, .free { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -197,7 +234,9 @@ permalink: /paw/
       :root { --gap: 8px; }
       .wrap { padding: 0 8px; }
       .minis, .free { grid-template-columns: minmax(0, 1fr); }
-      .hero__intro, .statement, .night, .cta, .mini { padding-left: 22px; padding-right: 22px; }
+      .hero__intro, .statement, .night, .cta, .mini, .spot { padding-left: 22px; padding-right: 22px; }
+      .term { font-size: 10.5px; }
+      .feature__media:has(.term) { aspect-ratio: 4 / 3.3; }
       .feature__text { padding: 24px 22px 28px; }
       .feature__media { padding: 18px 18px 0; }
       .night { padding-top: 56px; }
@@ -208,6 +247,7 @@ permalink: /paw/
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .reveal, .rotor > span, .btn { transition: none; }
+      .term__frame { animation: none; } .term__frame:nth-child(2) { opacity: 1; }
       .reveal { opacity: 1; transform: none; }
     }
   </style>
@@ -265,8 +305,65 @@ permalink: /paw/
       <p>Paw is a terminal multiplexer built for working with agents. Every tab is a session with its own agent, model and shell, and the work keeps going when you close the window.</p>
     </section>
 
+    <!-- real UI -->
+    <section class="card spot reveal" id="features">
+      <div class="spot__head">
+        <div>
+          <h2 class="two-tone">Real interfaces, not just text. <span>Dashboards, files and images in the tab beside your agent.</span></h2>
+          <p class="spot__lead">Plugins draw real UI right inside Paw: Grafana dashboards the way Grafana draws them, a file browser that follows your <code>cd</code>, an image viewer and an editor. Paw Agent in the next pane can read what they show.</p>
+        </div>
+        <ul class="chips" aria-label="Plugins in the catalog">
+          <li class="chips__label">From the catalog</li>
+          <li>Grafana</li><li>File Browser</li><li>Editor</li><li>Snippets</li><li>Task graph 3D</li><li>Usage meter</li><li>Pomodoro</li>
+        </ul>
+      </div>
+      <img class="spot__shot" src="{{ '/images/paw/grafana.webp' | relative_url }}" alt="Paw with Paw Agent on the left reviewing a service, and a Grafana dashboard drawn natively in the pane on the right: CPU, memory, load and processing-time panels" width="2000" height="1061" loading="lazy">
+    </section>
+
+    <section class="grid features">
+      <article class="card feature reveal">
+        <div class="feature__media feature__media--light"><img src="{{ '/images/paw/file-browser.webp' | relative_url }}" alt="A tab's shell listing an images folder, the File Browser beside it with thumbnails, and the selected image open in an Image tab" width="2000" height="1223" loading="lazy"></div>
+        <div class="feature__text">
+          <h3 class="two-tone">Files and images. <span>Right beside the prompt.</span></h3>
+          <p><code>/open</code> shows the tab's folder in a pane, as Finder shows it, and follows you as you <code>cd</code>. Images open with zoom and pan, text files in the Editor.</p>
+        </div>
+      </article>
+      <article class="card feature reveal">
+        <div class="feature__media" aria-hidden="true">
+          <div class="term">
+            <div class="term__bar"><i></i><i></i><i></i><span class="term__tab">api · ~/Developer/api</span></div>
+            <div class="term__body">
+              <div class="term__frame"><span class="t-dim">› the router drops the trailing slash, can you fix it?</span>
+<span><span class="t-acc">●</span> Fixed in <span class="t-f">src/router.rs</span>: paths are normalised</span>
+<span>  before matching. Tests pass.</span>
+
+<span><span class="t-dim">$</span> vim src/router.rs</span><span class="t-prompt">› Ask Paw Agent anything…</span></div>
+              <div class="term__frame"><div class="vim"><div class="vim__lines"><span><b>12</b><span class="t-k">pub fn</span> <span class="t-f">route</span>(path: &amp;<span class="t-k">str</span>) -&gt; Route {</span>
+<span><b>13</b>    <span class="t-k">let</span> path = path.trim_end_matches(<span class="t-s">'/'</span>);</span>
+<span><b>14</b>    <span class="t-k">match</span> path {</span>
+<span><b>15</b>        <span class="t-s">""</span> =&gt; Route::Home,</span>
+<span><b>16</b>        <span class="t-s">"/users"</span> =&gt; Route::Users,</span>
+<span><b>17</b>        p =&gt; Route::NotFound(p.into()),</span>
+<span><b>18</b>    }</span>
+<span><b>19</b>}</span>
+<span class="t-dim"><b>~</b></span></div><div class="vim__status"><span class="mode">NORMAL</span><span>src/router.rs</span><span style="margin-left:auto">rust · 13:31</span></div><div class="vim__cmd">:wq</div></div></div>
+              <div class="term__frame"><span><span class="t-dim">$</span> vim src/router.rs</span>
+<span class="t-dim">"src/router.rs" 19L written</span>
+<span><span class="t-dim">$</span> cargo test -q</span>
+<span class="t-ok">test result: ok. 24 passed</span>
+<span class="t-dim">› looks good, commit it</span><span class="t-prompt">› Ask Paw Agent anything…</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="feature__text">
+          <h3 class="two-tone">Vim, Emacs, htop. <span>No switching windows.</span></h3>
+          <p>Open any full-screen program in the tab you're in. Paw hands it the whole tab, every key included, and when you quit you're back at the same prompt, with the agent and your shell right where you left them.</p>
+        </div>
+      </article>
+    </section>
+
     <!-- features -->
-    <section class="grid features" id="features">
+    <section class="grid features">
       <article class="card feature reveal">
         <div class="feature__media"><img src="{{ '/images/paw/multiplexer.webp' | relative_url }}" alt="An agent works in one pane while git status runs in a split beside it and a second agent sums up pull requests below" width="960" height="600" loading="lazy"></div>
         <div class="feature__text">
@@ -328,9 +425,9 @@ permalink: /paw/
         <p>Every conversation, script and file is kept. Reopen a finished session and carry on; <code>/stats</code> shows your usage.</p>
       </article>
       <article class="card mini reveal">
-        <div class="mini__glyph" aria-hidden="true">▦</div>
-        <h3>Files and images</h3>
-        <p><code>/open</code> shows the tab's folder beside it and follows your <code>cd</code>. Images open with zoom and pan, text in the Editor.</p>
+        <div class="mini__glyph" aria-hidden="true">Aa</div>
+        <h3>Your look and language</h3>
+        <p>Light and dark themes, your font and size, and Paw in English, German or Turkish; Paw Agent answers in the language you pick.</p>
       </article>
       <article class="card mini reveal">
         <div class="mini__glyph" aria-hidden="true">⌁</div>
@@ -339,8 +436,8 @@ permalink: /paw/
       </article>
       <article class="card mini reveal">
         <div class="mini__glyph" aria-hidden="true">+</div>
-        <h3>Plugins, themes, keys</h3>
-        <p>Add commands and status bar items from the catalog, pick a light or dark theme and your font, and rebind any shortcut.</p>
+        <h3>Plugins and your keys</h3>
+        <p>Add commands, status bar items and board views from the catalog or your own, and rebind any shortcut in Settings › Keys.</p>
       </article>
     </section>
 
