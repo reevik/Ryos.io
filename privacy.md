@@ -1,7 +1,7 @@
 ---
 layout: holding
 title: Privacy · ryos.io
-description: What ryos.io and app.ryos.io record about you, why, for how long, and how to have it removed.
+description: What ryos.io and the Paw app record about you, why, for how long, and how to have it removed.
 permalink: /privacy/
 ---
 
@@ -11,12 +11,12 @@ permalink: /privacy/
 
 # Privacy Policy
 
-*Last updated: 6 November 2026*
+*Last updated: 22 December 2026*
 
-This page covers **ryos.io** (this website) and **app.ryos.io** (accounts,
-subscriptions, licensing for the desktop apps, and Mergen). It is written for
-the EU General Data Protection Regulation (GDPR) and the German
-Telecommunications Digital Services Data Protection Act (TDDDG).
+This page covers **ryos.io**, the website, and **Paw**, the terminal app
+offered on it. It is written for the EU General Data Protection Regulation
+(GDPR) and the German Telecommunications Digital Services Data Protection Act
+(TDDDG).
 
 ## Who is responsible
 
@@ -28,122 +28,67 @@ also the [Impressum]({{ '/impressum/' | relative_url }}).
 
 - **ryos.io** sets no cookies, uses no analytics and loads nothing from
   third parties.
-- **app.ryos.io** sets one cookie, the login session, and nothing else. It
-  uses no analytics and no third-party services. Its font is served from
-  app.ryos.io itself.
 - **Server logs** hold your IP address for **14 days**, then they are deleted
   automatically.
-- **Deleting your account** erases your data everywhere in the app (details
-  below).
+- **Paw runs on your computer.** It has no account, no analytics and no
+  telemetry, and it sends nothing to ryos.io. What it does go online for is
+  listed below.
 
 ## Hosting and server logs
 
-Both sites, their database and their mail server run on a server rented from
-STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin, Germany, which acts as
-processor under a data processing agreement (Art. 28 GDPR). The data stays in
-Germany.
+ryos.io runs on a server rented from STRATO GmbH, Otto-Ostrowski-Straße 7,
+10249 Berlin, Germany, which acts as processor under a data processing
+agreement (Art. 28 GDPR). The data stays in Germany.
 
-When your browser makes a request, the web server records your **IP
+When your browser requests a page, the web server records your **IP
 address**, the date and time, the requested address, the HTTP status and size
 of the response, the referring page and your browser's user-agent string.
 Error logs can hold the IP address and the request too. The server needs these
-records to deliver the service and to find faults and fend off attacks
-(Art. 6(1)(f) GDPR, legitimate interest in a secure, working service).
+records to deliver the website and to find faults and fend off attacks
+(Art. 6(1)(f) GDPR, legitimate interest in a secure, working website).
 
 **Retention:** log files are deleted or trimmed automatically after
 **14 days**. Log entries from an actual attack may be kept longer, for as long
 as dealing with that incident needs. They are kept apart from the regular logs
 and only the operator can read them.
 
-## Your account
+## Cookies and storage
 
-To create an account on app.ryos.io you give your **email address**, a
-**password** and a **billing address** (name, street, postal code, city,
-country). The password is stored only as a one-way hash, so nobody can read
-it, not even the operator. The app also stores when the account was created,
-whether you have confirmed your email address (it sends one confirmation
-email), and the status of your subscriptions.
+ryos.io sets no cookies and stores nothing in your browser. Its fonts are your
+system's own, and its images and styles come from ryos.io itself.
 
-**Legal basis:** Art. 6(1)(b) GDPR, because the data is needed to provide the
-account and the subscriptions you ask for.
+## Downloading Paw
 
-**Payments:** no payment provider is connected yet, and the app collects no
-card or bank details. This section will name the provider before payments go
-live.
+The download buttons and the source code links lead to Paw's repository on
+GitHub, run by GitHub, Inc., USA. ryos.io itself hosts no download. When you
+follow such a link, GitHub receives your IP address and browser details, and
+its own [privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement)
+applies. GitHub is certified under the EU–US Data Privacy Framework.
 
-**Sign-in protection:** after repeated failed sign-ins, the app blocks the
-account for 15 minutes. It counts the failures in memory only and does not
-write them to disk (Art. 6(1)(f) GDPR, protecting your account).
+## The Paw app
 
-## The login cookie
+Paw runs entirely on your computer. Your sessions, conversations, memories,
+factories and settings are files in `~/.paw` on your own disk, and the API
+keys and sign-in tokens you give Paw are kept in your system's keychain. None of this is sent to
+ryos.io or to anyone else, and ryos.io has no way to see it.
 
-When you sign in, app.ryos.io sets one cookie, `JSESSIONID`, for the domain
-ryos.io. It holds a random session identifier that keeps you signed in, and
-it protects your forms against cross-site request forgery. It expires when
-the session ends or you close your browser. Because the service cannot work
-without it, it needs no consent (§ 25(2) no. 2 TDDDG). The app uses no other
-cookies and no tracking of any kind.
+Paw goes online only for the following:
 
-## Desktop apps and licensing
+- **Model providers you choose.** Paw Agent sends your prompts, and what you
+  hand it from your shell or files, straight to the provider you set up, such
+  as Anthropic, GitHub Copilot, OpenAI, OpenRouter or Groq, or to a model on
+  your own machine (Ollama). That provider's privacy terms apply. ryos.io is
+  not in between.
+- **Servers and plugins you add.** MCP servers, the Grafana plugin and other
+  plugins talk to the addresses you configure for them.
+- **Update check.** When it starts and every few hours, Paw asks GitHub's
+  public API whether a newer version exists. GitHub sees your IP address. You
+  can turn this off in **Settings › General › Updates**.
+- **Plugin catalog.** Settings › Plugins loads the list of official plugins
+  from Paw's GitHub repository when you open it.
 
-When you sign in to a ryos desktop app such as Proscenium, the app goes
-through app.ryos.io (OAuth) and receives a **license token**. The server
-stores a hash of that token, together with your email address, the product,
-a device label sent by the app (for example your computer's name), and when
-the token was created, last used and expires. This lets the app check your
-license (Art. 6(1)(b) GDPR). Tokens are deleted with your account.
-
-## Mergen
-
-In Mergen you can create organisations, teams, boards and tickets, and add
-or invite people. Mergen stores:
-
-- for your organisations: their name and owner, members (**name, email
-  address, role**), teams, boards, tickets, comments and labels;
-- for invitations: the invited **email address**, who invited them, the
-  organisation and role, the status, and when the invitation was sent and
-  answered. An invitation can be accepted for 14 days.
-
-When you invite someone, app.ryos.io sends them **one email** with the
-invitation, on your behalf. Only add or invite people who would expect it.
-Anyone can ask us to remove their address (see *Your rights*).
-
-**Legal basis:** Art. 6(1)(b) GDPR for your own data. For the people you add
-or invite, it is Art. 6(1)(f) GDPR: the legitimate interest in letting teams
-work together.
-
-## Deleting your account
-
-You can delete your account yourself under **Account** on app.ryos.io. This
-removes, at once:
-
-- your account, billing address and subscriptions;
-- your license tokens;
-- the Mergen organisations you own, with everything in them;
-- your personal boards, and invitations sent to you or by you.
-
-In organisations owned by someone else, your membership ends, tickets
-assigned to you become unassigned, and your email address is removed from the
-tickets you reported and the comments you wrote. The text of those tickets
-and comments stays, because it belongs to that organisation's work.
-
-Once paid subscriptions exist, invoices will have to be kept for the periods German
-tax law requires, even after an account is deleted.
-
-## Abuse protection
-
-Sign-in, registration, confirmation emails and license checks are rate
-limited, so that nobody can guess passwords or use the service to flood
-someone's inbox. For this the server counts requests per IP address (and,
-for emails, per recipient address) in memory only, for at most an hour. It
-refuses further requests above a small limit, then discards the counters.
-Nothing is written to disk (Art. 6(1)(f) GDPR, legitimate interest in
-protecting the service, its users and third parties).
-
-## Newsletter and waitlist
-
-The ryos.io newsletter and the product waitlists are not open at the moment.
-This page will describe them before they open.
+Because ryos.io receives no data from Paw, there is nothing about your use of
+the app for us to store, show or delete.
 
 ## Your rights
 
@@ -166,7 +111,7 @@ built.
 
 ## Changes
 
-This policy changes when the service does. The date at the top shows the
-latest version.
+This policy changes when the website or Paw does. The date at the top shows
+the latest version.
 
 </div>
