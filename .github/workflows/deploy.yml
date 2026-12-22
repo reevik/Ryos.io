@@ -49,14 +49,14 @@ jobs:
       - name: Sanity-check the build
         # A Jekyll build can "succeed" and still produce nothing useful. Deploying
         # that over a working site is how a site goes blank, so check first.
-        # The site is in coming-soon mode, which is just two pages, so this names
-        # the pages that must exist rather than counting them. Add pages back to
-        # this list, and to the live check below, when they're published again.
+        # The site is the Paw product page plus Impressum and Privacy, so this
+        # names the files that must exist rather than counting pages. Add new
+        # pages here, and to the live check below.
         run: |
-          for page in index.html impressum/index.html privacy/index.html; do
+          for page in index.html impressum/index.html privacy/index.html .htaccess images/paw/factories.webp; do
             test -s "_site/$page" || { echo "::error::missing _site/$page"; exit 1; }
           done
-          grep -q "Coming soon" _site/index.html || { echo "::error::index.html is not the landing page"; exit 1; }
+          grep -q "Meet Paw" _site/index.html || { echo "::error::index.html is not the Paw page"; exit 1; }
           echo "built $(find _site -name index.html | wc -l) pages"
 
       - name: Set up SSH
@@ -109,3 +109,4 @@ jobs:
             echo "$code  $path"
             [ "$code" = "200" ] || { echo "::error::${path} returned $code"; exit 1; }
           done
+          curl -s "https://${SITE}/" | grep -q "Meet Paw" || { echo "::error::the live homepage is not the Paw page"; exit 1; }

@@ -56,3 +56,7 @@ exclude:
   - LICENSE.md
   - LICENSE
   - README.md
+
+# Jekyll skips dotfiles; the .htaccess sets the HTML cache policy on the server.
+include:
+  - .htaccess

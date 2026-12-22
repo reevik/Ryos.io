@@ -1,0 +1,9 @@
+# Pages must be revalidated on every visit. Without a caching header Safari
+# keeps serving its stored copy of a page for hours after a deploy. With the
+# ETag Apache sends, an unchanged page costs only a 304. Images keep their
+# default caching.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|xml)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
