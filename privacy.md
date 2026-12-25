@@ -11,7 +11,7 @@ permalink: /privacy/
 
 # Privacy Policy
 
-*Last updated: 22 December 2026*
+*Last updated: 25 December 2026*
 
 This page covers **ryos.io**, the website, and **Paw**, the terminal app
 offered on it. It is written for the EU General Data Protection Regulation
@@ -26,8 +26,9 @@ also the [Impressum]({{ '/impressum/' | relative_url }}).
 
 ## Short version
 
-- **ryos.io** sets no cookies, uses no analytics and loads nothing from
-  third parties.
+- **No cookies.** ryos.io sets none and stores nothing in your browser.
+- **Anonymous visitor statistics** come from Plausible, which uses no cookies
+  and stores no IP addresses.
 - **Server logs** hold your IP address for **14 days**, then they are deleted
   automatically.
 - **Paw runs on your computer.** It has no account, no analytics and no
@@ -52,10 +53,31 @@ records to deliver the website and to find faults and fend off attacks
 as dealing with that incident needs. They are kept apart from the regular logs
 and only the operator can read them.
 
+## Visitor statistics (Plausible Analytics)
+
+To see how many people visit and which pages they read, ryos.io uses
+[Plausible Analytics](https://plausible.io/data-policy), run by Plausible
+Insights OÜ, Västriku tn 2, 50403 Tartu, Estonia, on servers in the EU. Each
+page loads a small script from plausible.io, which receives your IP address
+and browser details to count the visit.
+
+Plausible sets no cookies and stores nothing on your device, nor reads
+anything from it. From your IP address and user agent it derives an
+identifier that is hashed with a salt that changes every day. The IP address
+itself is not stored, and the identifier cannot be reversed or follow you
+across days or sites. What remains are aggregated figures: page views,
+referrers, country, browser and device type.
+
+Legal basis: Art. 6(1)(f) GDPR (legitimate interest in knowing how the website
+is used). Plausible acts as processor under a data processing agreement
+(Art. 28 GDPR). You can object at any time (see *Your rights*); a content or
+tracker blocker in your browser also stops the script.
+
 ## Cookies and storage
 
 ryos.io sets no cookies and stores nothing in your browser. Its fonts are your
-system's own, and its images and styles come from ryos.io itself.
+system's own, and its images and styles come from ryos.io itself. The only
+outside resource is the Plausible script described above.
 
 ## Downloading Paw
 
