@@ -53,7 +53,7 @@ jobs:
         # names the files that must exist rather than counting pages. Add new
         # pages here, and to the live check below.
         run: |
-          for page in index.html factories/index.html agents-at-scale/index.html impressum/index.html privacy/index.html .htaccess images/paw/factory-sdlc.webp; do
+          for page in index.html factories/index.html agents-at-scale/index.html impressum/index.html privacy/index.html .htaccess images/paw/factory-node-menu.webp; do
             test -s "_site/$page" || { echo "::error::missing _site/$page"; exit 1; }
           done
           grep -q "Meet Paw" _site/index.html || { echo "::error::index.html is not the Paw page"; exit 1; }
