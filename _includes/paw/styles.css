@@ -229,6 +229,8 @@
 
     /* a screenshot with its own transparent margin and shadow, shown whole */
     .feature__media--fit { padding: 18px 18px 0; }
+    /* a whole window that must not be cropped: full width, sits at the bottom */
+    .feature__media.feature__media--whole img { height: auto; object-fit: contain; }
     .feature__media.feature__media--fit img { object-fit: contain; object-position: center bottom; box-shadow: none; border-radius: 0; }
     .waits { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 32px; align-items: start; }
     .waits .points li { color: #4d4d52; } .waits .points b { color: var(--ink); }
