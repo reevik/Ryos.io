@@ -179,7 +179,7 @@
 
     /* ---- free / open / yours ---- */
     .free { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .free__head { grid-column: 1 / -1; padding: 64px 48px 8px; background: transparent; }
+    .free__head { grid-column: 1 / -1; padding: 64px 30px 8px; background: transparent; }
     .free__head h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.1; }
     .free .mini h3 { font-size: 22px; }
 
@@ -238,7 +238,7 @@
     /* ---- Agents at Scale page ---- */
     .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .step__n { font: 13px/1 var(--mono); color: var(--accent); margin-bottom: 22px; letter-spacing: .1em; }
-    .head { grid-column: 1 / -1; padding: 64px 48px 8px; }
+    .head { grid-column: 1 / -1; padding: 64px 30px 8px; }   /* in line with the text of the cards below it */
     .head h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.1; }
     .head p { margin: 18px 0 0; color: #4d4d52; font-size: 18px; max-width: 36em; }
     .term-card { padding: 64px 48px 48px; }
@@ -266,13 +266,13 @@
       .hero__visual { padding: 40px 0 0 28px; }
       .minis, .free { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .statement, .night, .cta { padding-left: 28px; padding-right: 28px; }
-      .free__head { padding: 48px 28px 4px; }
+      .free__head, .head { padding: 48px 30px 4px; }
       .nav__inner { flex-wrap: wrap; height: auto; padding-top: 12px; row-gap: 6px; }
       .nav__links { order: 3; width: 100%; margin: 0; gap: 22px; padding: 0 0 10px; overflow-x: auto; white-space: nowrap; }
       .nav__ext, .nav__sep { display: none; }
       html { scroll-padding-top: 104px; }
       .steps { grid-template-columns: minmax(0, 1fr); }
-      .head, .term-card, .status { padding-left: 28px; padding-right: 28px; }
+      .term-card, .status { padding-left: 28px; padding-right: 28px; }
       .status ul { grid-template-columns: minmax(0, 1fr); }
       .waits { grid-template-columns: minmax(0, 1fr); }
       .nav__inner .btn { margin-left: auto; }
