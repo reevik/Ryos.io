@@ -50,6 +50,62 @@ permalink: /agents-at-scale/
       <p>A factory is the same YAML file either way. Deploy it from Paw, or apply it as a <code>Factory</code> resource, and Paw's operator runs its graph inside Kubernetes, with a fresh sandbox for each node and run.</p>
     </section>
 
+    <!-- architecture: Paw on top, Kubernetes underneath -->
+    <section class="night reveal" id="architecture">
+      <div class="eyebrow">Architecture</div>
+      <h2 class="two-tone">How it fits together. <span>Paw on top, Kubernetes underneath.</span></h2>
+      <p class="night__lead">Your Mac designs and watches; the cluster runs. Paw's own code runs on both sides, and Agent Substrate gives every node a sandbox of its own on Kubernetes.</p>
+
+      <div class="arch" role="img" aria-label="Four layers. Paw on your Mac talks through kubectl to Paw on the cluster: the Factory resource, paw-operator and paw-node. Below it, Agent Substrate runs actors, one sandbox per node and run, with sleep and wake, templates and snapshots, an egress gateway and a gVisor worker pool. At the bottom, Kubernetes holds the namespaces, the Secrets only the gateway reads, the nodes and the images. Model providers, Git and allowed hosts outside are reached only through the egress gateway.">
+          <div class="layer layer--paw" style="--n:5">
+            <div class="layer__label"><b>Paw</b><span>on your Mac</span></div>
+            <div class="layer__items">
+              <div class="part"><b>Terminal &amp; Paw Agent</b><span>tabs, panes, your shell</span></div>
+              <div class="part"><b>Factory view</b><span>design · Deploy to cluster</span></div>
+              <div class="part"><b>Cluster factories</b><span>live runs · answer · Retry</span></div>
+              <div class="part"><b>Substrate &amp; Kubernetes tabs</b><span>workers, actors, resources</span></div>
+              <div class="part"><b>paw-cluster</b><span>run · watch · answer</span></div>
+            </div>
+          </div>
+          <div class="link">kubectl · your context · Paw keeps no credentials</div>
+          <div class="layer layer--app" style="--n:3">
+            <div class="layer__label"><b>Paw on the cluster</b><span>the same code as the app</span></div>
+            <div class="layer__items">
+              <div class="part"><b>Factory resource</b><span>paw.dev/v1alpha1</span></div>
+              <div class="part"><b>paw-operator</b><span>runs the graph · Git between nodes · retries</span></div>
+              <div class="part"><b>paw-node</b><span>Paw Agent in every sandbox</span></div>
+            </div>
+          </div>
+          <div class="link">kubectl-ate · Substrate's router wakes a sandbox per request</div>
+          <div class="layer layer--sub" style="--n:5">
+            <div class="layer__label"><b>Agent Substrate</b><span>sandboxes for agents</span></div>
+            <div class="layer__items">
+              <div class="part"><b>Actors</b><span>one sandbox per node and run</span></div>
+              <div class="part"><b>Sleep &amp; wake</b><span>memory snapshot, mid-turn</span></div>
+              <div class="part"><b>Templates &amp; snapshots</b><span>packages installed once</span></div>
+              <div class="part"><b>Egress gateway</b><span>allowed hosts only · adds sign-ins</span></div>
+              <div class="part"><b>Worker pool</b><span>gVisor isolation</span></div>
+            </div>
+          </div>
+          <div class="outside">
+            <div class="outside__head"><b>Outside</b><span>what a node may reach</span></div>
+            <div class="part"><b>Model providers</b><span>Anthropic, Ollama, …</span></div>
+            <div class="part"><b>Git</b><span>the project's repository</span></div>
+            <div class="part"><b>Allowed hosts</b><span>the factory's egress list</span></div>
+            <div class="outside__note">reached only through the egress gateway</div>
+          </div>
+          <div class="link">runs on</div>
+          <div class="layer layer--k8s" style="--n:3">
+            <div class="layer__label"><b>Kubernetes</b><span>your cluster</span></div>
+            <div class="layer__items">
+              <div class="part"><b>Namespaces</b><span>paw · paw-system · paw-workers · paw-keys</span></div>
+              <div class="part"><b>Secrets</b><span>read only by the gateway</span></div>
+              <div class="part"><b>Nodes &amp; registry</b><span>operator and node images</span></div>
+            </div>
+          </div>
+      </div>
+    </section>
+
     <!-- three steps -->
     <section class="grid steps">
       <article class="card mini reveal">
