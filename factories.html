@@ -1,0 +1,237 @@
+---
+layout: null
+permalink: /factories/
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Factories · Pipelines of agents in Paw</title>
+  <meta name="description" content="Paw factories are pipelines of agents you design in a graphical view or describe in YAML. Paw runs them in the background, started by a schedule, a webhook, a file or a command, and asks you only when it needs you.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" type="image/png" href="{{ '/images/paw/icon.png' | relative_url }}">
+  <meta property="og:title" content="Factories · Pipelines of agents in Paw">
+  <meta property="og:description" content="Draw it as a diagram, write it as YAML. Paw runs it in the background.">
+  <meta property="og:image" content="{{ '/images/paw/factories.webp' | absolute_url }}">
+  <!-- Self-contained on purpose: system fonts, inline CSS and our own images.
+       The only third party is Plausible's cookieless statistics script. -->
+  <style>
+{% include paw/styles.css %}
+  </style>
+{% include plausible.html %}
+</head>
+<body>
+
+{% include paw/nav.html %}
+
+  <main class="wrap" id="top">
+
+    <!-- hero -->
+    <section class="grid hero">
+      <div class="card card--soft hero__intro">
+        <span class="badge">Factories · Paw {{ site.paw_version }}</span>
+        <h1 class="two-tone">Pipelines of agents.<br><span>Drawn as a diagram, written as YAML.</span></h1>
+        <p class="hero__lead">Design a factory in Paw's graphical view or describe it in a file; it's the same factory either way. Paw runs it in the background, started by a schedule, a webhook, a file or a command, and asks you only when it needs you.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--dark" href="https://github.com/reevik/Paw/releases/latest">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>
+            Download for macOS <span class="ver">v{{ site.paw_version }}</span>
+          </a>
+          <a class="btn btn--soft" href="https://github.com/reevik/Paw/blob/main/docs/factories.md">Factory format</a>
+        </div>
+        <p class="hero__meta">Graphical editor · Factory language · Runs in the background</p>
+      </div>
+      <div class="card hero__visual">
+        <img src="{{ '/images/paw/factories.webp' | relative_url }}" alt="A Create Release factory in Paw: a graph from Watch for a new commit to Bump minor version and Push to origin, with the watched node's details beside it" width="2000" height="1227">
+      </div>
+    </section>
+
+    <!-- statement -->
+    <section class="card statement reveal">
+      <h2 class="two-tone">Two ways to one factory. <span>A diagram you arrange, a file you can read.</span></h2>
+      <p>Each node is an agent with its own task, model, skills, tools and MCP servers, or a wait that holds the run until something happens. Change the file and the diagram follows; change a node in the diagram and Paw changes just that setting in the file, comments and all.</p>
+    </section>
+
+    <!-- the graphical tool -->
+    <section class="grid features" id="design">
+      <article class="card feature reveal">
+        <div class="feature__media"><img src="{{ '/images/paw/layout.webp' | relative_url }}" alt="An unlocked factory graph: a box moved down, a line routed with two right angles, then undone and redone" width="960" height="559" loading="lazy"></div>
+        <div class="feature__text">
+          <h3 class="two-tone">The factory view. <span>Arrange it like a diagram.</span></h3>
+          <p>Unlock the graph to drag boxes and route lines with elbow points. Boxes snap to each other with guide lines, and <kbd>⌘Z</kbd> undoes. Right-click a node to change its model, sandbox or approval level without opening the file.</p>
+        </div>
+      </article>
+      <article class="card feature reveal">
+        <div class="feature__media"><img src="{{ '/images/paw/factory-run.webp' | relative_url }}" alt="A customer-replies factory runs: Sort the email, then Look up the account and Find the right docs side by side, then Draft the reply and Send it" width="960" height="559" loading="lazy"></div>
+        <div class="feature__text">
+          <h3 class="two-tone">Watch it run. <span>Every node, every answer.</span></h3>
+          <p><b>Run a task</b> starts a run in the background. Nodes light up as they work, <b>Open session</b> shows a node's conversation live, and a failed node can be retried or skipped. Runs go side by side.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- the language -->
+    <section class="night reveal" id="language">
+      <div class="eyebrow">The factory language</div>
+      <h2 class="two-tone">A file you can read. <span>Any shape you need.</span></h2>
+      <p class="night__lead">Write it yourself, or ask Paw Agent below the diagram: “add a node that posts the note to Slack”. <b style="color:#f4f4f5;font-weight:500">Edit file</b> opens the YAML beside the factory, and the diagram follows when you save.</p>
+
+      <div class="factory">
+        <div class="code">
+          <div class="code__bar"><i></i><i></i><i></i><span>~/.paw/factories/error-spike.yaml</span></div>
+<pre><span class="k">name</span>: <span class="s">Error spike responder</span>
+<span class="k">folder</span>: <span class="s">~/Developer/my-service</span>
+<span class="k">trigger</span>: { <span class="k">webhook</span>: <span class="s">s3cret</span> }     <span class="c"># an alert starts a run</span>
+<span class="k">nodes</span>:
+  - <span class="k">id</span>: <span class="s">triage</span>
+    <span class="k">edits</span>: <span class="p">false</span>                <span class="c"># only reads</span>
+    <span class="k">mcp</span>: <span class="p">[grafana]</span>
+    <span class="k">prompt</span>: <span class="s">Classify the spike's severity.</span>
+  - <span class="k">id</span>: <span class="s">hotfix</span>
+    <span class="k">needs</span>: <span class="p">[triage]</span>
+    <span class="k">when</span>: { <span class="k">from</span>: <span class="s">triage</span>, <span class="k">matches</span>: <span class="s">"severity: critical"</span> }
+    <span class="k">prompt</span>: <span class="s">Fix the cause triage found.</span>
+  - <span class="k">id</span>: <span class="s">review</span>
+    <span class="k">needs</span>: <span class="p">[hotfix]</span>
+    <span class="k">prompt</span>: <span class="s">Review the fix. End with a verdict.</span>
+    <span class="k">loop</span>: { <span class="k">back_to</span>: <span class="s">hotfix</span>, <span class="k">until</span>: { <span class="k">matches</span>: <span class="s">approved</span> }, <span class="k">max</span>: <span class="p">3</span> }
+  - <span class="k">id</span>: <span class="s">settle</span>
+    <span class="k">needs</span>: <span class="p">[review]</span>
+    <span class="k">wait</span>: <span class="s">curl -sf localhost:8080/health</span>
+    <span class="k">timeout</span>: <span class="s">10m</span></pre>
+        </div>
+        <ul class="points">
+          <li><b>Linear, tree or graph.</b> A node runs after the nodes it <code style="background:rgba(255,255,255,.08)">needs</code> and gets their answers. Nodes that don't need each other run side by side.</li>
+          <li><b>Joins and branches.</b> Wait for all inputs or the first one, and run a node only when an earlier answer matches.</li>
+          <li><b>Loops.</b> A review can send the work back until it's right, for as many rounds as you allow.</li>
+          <li><b>Each node its own agent.</b> Its own model, skills, built-in tools, MCP servers, approval level and timeout.</li>
+        </ul>
+      </div>
+      <a class="night__link" href="https://github.com/reevik/Paw/blob/main/docs/factories.md#the-file">Read the factory language →</a>
+    </section>
+
+    <!-- triggers -->
+    <section class="grid minis" id="triggers">
+      <div class="head reveal">
+        <h2 class="two-tone">Starts on its own. <span>Even with the window closed.</span></h2>
+        <p>Paw's background process watches the triggers, so factories run while Paw's window is closed. Combine them as you like.</p>
+      </div>
+      <article class="card mini reveal">
+        <div class="mini__glyph" aria-hidden="true">◷</div>
+        <h3>On a schedule</h3>
+        <p><code>every: 15m</code> or <code>at: "09:00, 17:30"</code>, in your local time.</p>
+      </article>
+      <article class="card mini reveal">
+        <div class="mini__glyph" aria-hidden="true">$</div>
+        <h3>When a command succeeds</h3>
+        <p><code>watch</code> runs a check and starts a run when it begins to succeed, or once per new event, like each new commit.</p>
+      </article>
+      <article class="card mini reveal">
+        <div class="mini__glyph" aria-hidden="true">⇢</div>
+        <h3>From a webhook</h3>
+        <p>Alertmanager or Grafana can post an alert straight to a factory; its JSON reaches the nodes.</p>
+      </article>
+      <article class="card mini reveal">
+        <div class="mini__glyph" aria-hidden="true">▤</div>
+        <h3>When a file changes</h3>
+        <p>A file, or anything in a folder, changes and then stays quiet for a moment.</p>
+      </article>
+      <article class="card mini reveal">
+        <div class="mini__glyph" aria-hidden="true">↻</div>
+        <h3>Over and over</h3>
+        <p><code>repeat</code> starts the pipeline again when a run is done, now or after a pause.</p>
+      </article>
+      <article class="card mini reveal">
+        <div class="mini__glyph" aria-hidden="true">≡</div>
+        <h3>Nothing lost</h3>
+        <p>Choose how many runs go at once. Events that arrive mid-run wait in a queue that survives a restart.</p>
+      </article>
+    </section>
+
+    <!-- waits -->
+    <section class="card term-card reveal" id="waits">
+      <h2 class="two-tone">It waits for the world. <span>And for you.</span></h2>
+      <p>A wait node holds a run until something happens, then resumes it where it was, even after Paw restarts.</p>
+      <div class="waits">
+        <div class="code">
+          <div class="code__bar"><i></i><i></i><i></i><span>wait nodes</span></div>
+<pre><span class="k">wait</span>: { <span class="k">approval</span>: <span class="s">"Staging looks fine. Release it?"</span> }
+<span class="k">wait</span>: { <span class="k">webhook</span>: <span class="s">s3cret</span> }        <span class="c"># an alert clears</span>
+<span class="k">wait</span>: { <span class="k">file</span>: <span class="s">deploy/done.flag</span> }
+<span class="k">wait</span>: { <span class="k">at</span>: <span class="s">"09:00"</span> }
+<span class="k">wait</span>: { <span class="k">command</span>: <span class="s">"curl -sf localhost:8080/health"</span> }</pre>
+        </div>
+        <ul class="points">
+          <li><b>Your approval.</b> Approve to go on, reject to stop the run. You get a notification.</li>
+          <li><b>A signal.</b> Something posts to the node's address, and its body becomes the node's answer.</li>
+          <li><b>A file, a time, a command.</b> Whichever happens while the node waits.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- talking to the nodes -->
+    <section class="grid minis" id="ask">
+      <div class="head reveal">
+        <h2 class="two-tone">They ask, you answer. <span>From the view, a notification or a chat.</span></h2>
+        <p>A node that needs you glows amber, shows <b>needs you</b> in the sidebar and sends a notification, even with the window closed.</p>
+      </div>
+      <article class="card mini reveal">
+        <div class="mini__glyph" aria-hidden="true">?</div>
+        <h3>A question</h3>
+        <p>Every agent node can ask, with choices when there are a few. It waits for your answer, then goes on in the same conversation.</p>
+      </article>
+      <article class="card mini reveal">
+        <div class="mini__glyph" aria-hidden="true">✓</div>
+        <h3>An answer to approve</h3>
+        <p>With <code>approve: true</code> the run holds until you approve the node's answer, edit it first, or send it back with your reasons.</p>
+      </article>
+      <article class="card mini reveal">
+        <div class="mini__glyph" aria-hidden="true">⚑</div>
+        <h3>A tool call to allow</h3>
+        <p>Pick approval levels that let nodes work on their own. <b>Always allow</b> remembers your answer for the factory.</p>
+      </article>
+    </section>
+
+    <section class="grid features">
+      <article class="card mini reveal">
+        <div class="mini__glyph" aria-hidden="true">›</div>
+        <h3>Start one from a chat</h3>
+        <p style="margin-bottom:18px">Paw Agent in any tab starts a factory for you, with your words as the task. You confirm first, then ask how it's going or answer its nodes right there.</p>
+        <blockquote class="quote">“Run the SDLC factory on this repo: add a --verbose flag to the CLI.”<small>you, to Paw Agent</small></blockquote>
+      </article>
+      <article class="card mini reveal">
+        <div class="mini__glyph" aria-hidden="true">~</div>
+        <h3>Runs are folders, factories are files</h3>
+        <p>Every run keeps its state, shared files and each node's conversations in a folder of its own under <code>~/.paw/factories</code>, so a restart loses nothing. Export factories with their layout as a <code>.pawfactories</code> file to share them or move them to another Mac. Imported triggers start paused.</p>
+      </article>
+    </section>
+
+    <!-- on to the cluster -->
+    <section class="night reveal">
+      <div class="eyebrow">Next: Agents at Scale</div>
+      <h2 class="two-tone">Outgrown your Mac? <span>Deploy the factory to a cluster.</span></h2>
+      <p class="night__lead">The same file runs on Kubernetes, with every node in its own Agent Substrate sandbox and as many runs at once as your workers hold.</p>
+      <a class="night__link" href="{{ '/agents-at-scale/' | relative_url }}">Explore Agents at Scale →</a>
+    </section>
+
+    <!-- final call -->
+    <section class="card cta reveal">
+      <img src="{{ '/images/paw/icon.png' | relative_url }}" alt="" width="84" height="84">
+      <h2 class="two-tone">Describe it once. <span>Let it run.</span></h2>
+      <div class="hero__ctas">
+        <a class="btn btn--dark" href="https://github.com/reevik/Paw/releases/latest">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>
+          Download for macOS <span class="ver">v{{ site.paw_version }}</span>
+        </a>
+        <a class="btn btn--soft" href="https://github.com/reevik/Paw/blob/main/docs/factories.md">Factory format</a>
+      </div>
+    </section>
+
+  </main>
+
+{% include paw/footer.html %}
+
+{% include paw/script.html %}
+</body>
+</html>

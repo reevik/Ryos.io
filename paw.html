@@ -13,7 +13,7 @@ permalink: /
   <link rel="icon" type="image/png" href="{{ '/images/paw/icon.png' | relative_url }}">
   <meta property="og:title" content="Paw · An agent OS and multiplexer">
   <meta property="og:description" content="One terminal for your shell and your agents. Free and open source for macOS.">
-  <meta property="og:image" content="{{ '/images/paw/factories.webp' | absolute_url }}">
+  <meta property="og:image" content="{{ '/images/paw/grafana-hero.webp' | absolute_url }}">
   <!-- Self-contained on purpose: system fonts, inline CSS and our own images.
        The only third party is Plausible's cookieless statistics script. -->
   <style>
@@ -27,10 +27,10 @@ permalink: /
 
   <main class="wrap" id="top">
 
-    <!-- hero: two slides that move on their own (pause button for anyone who wants them still) -->
+    <!-- hero: three slides, one per side of Paw, that move on their own (pause button for anyone who wants them still) -->
     <section class="slides" id="slides" aria-roledescription="carousel" aria-label="Paw">
       <div class="slides__track">
-        <div class="grid hero slide" role="group" aria-roledescription="slide" aria-label="1 of 2: Meet Paw">
+        <div class="grid hero slide" role="group" aria-roledescription="slide" aria-label="1 of 3: Meet Paw">
       <div class="card card--soft hero__intro">
         <img class="hero__icon" src="{{ '/images/paw/icon.png' | relative_url }}" alt="Paw app icon" width="92" height="92">
         <h1 class="two-tone">Meet Paw.<br><span>An agent OS and multiplexer.</span></h1>
@@ -45,11 +45,27 @@ permalink: /
         <p class="hero__meta">Free &amp; open source · MIT · Universal app for Apple&nbsp;silicon and Intel</p>
       </div>
       <div class="card hero__visual" aria-hidden="true">
-        <img src="{{ '/images/paw/factories.webp' | relative_url }}" alt="" width="2000" height="1227">
+        <img src="{{ '/images/paw/grafana-hero.webp' | relative_url }}" alt="" width="2000" height="1061">
       </div>
     </div>
 
-        <div class="grid hero slide" role="group" aria-roledescription="slide" aria-label="2 of 2: Agents at Scale">
+        <div class="grid hero slide" role="group" aria-roledescription="slide" aria-label="2 of 3: Factories">
+          <div class="card card--soft hero__intro">
+            <span class="badge">Factories</span>
+            <h2 class="two-tone hero__title">Pipelines of agents.<br><span>Drawn as a diagram, written as YAML.</span></h2>
+            <p class="hero__lead">Design a factory in Paw's graphical view or describe it in a file. Paw runs it in the background, started by a schedule, a webhook or a command, and asks you only when it needs you.</p>
+            <div class="hero__ctas">
+              <a class="btn btn--dark" href="{{ '/factories/' | relative_url }}">Explore Factories</a>
+              <a class="btn btn--soft" href="https://github.com/reevik/Paw/blob/main/docs/factories.md">Factory format</a>
+            </div>
+            <p class="hero__meta">Graphical editor · Factory language · Runs in the background</p>
+          </div>
+          <div class="card hero__visual" aria-hidden="true">
+            <img src="{{ '/images/paw/factories.webp' | relative_url }}" alt="" width="2000" height="1227" loading="lazy">
+          </div>
+        </div>
+
+        <div class="grid hero slide" role="group" aria-roledescription="slide" aria-label="3 of 3: Agents at Scale">
           <div class="card card--soft hero__intro">
             <span class="badge">New · Prototype</span>
             <h2 class="two-tone hero__title">Agents at scale.<br><span>Factories on Kubernetes.</span></h2>
@@ -67,7 +83,8 @@ permalink: /
       </div>
       <div class="slides__ctrl">
         <button class="slides__dot" type="button" aria-label="Show slide 1: Meet Paw" aria-current="true"></button>
-        <button class="slides__dot" type="button" aria-label="Show slide 2: Agents at Scale"></button>
+        <button class="slides__dot" type="button" aria-label="Show slide 2: Factories"></button>
+        <button class="slides__dot" type="button" aria-label="Show slide 3: Agents at Scale"></button>
         <button class="slides__pause" type="button" aria-label="Pause the slides">
           <svg class="i-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx=".8"/><rect x="7.4" y="1.5" width="2.6" height="9" rx=".8"/></svg>
           <svg class="i-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z"/></svg>
@@ -225,42 +242,25 @@ permalink: /
       </article>
     </section>
 
-    <!-- factories -->
-    <section class="night reveal" id="factories">
-      <div class="eyebrow">Factories</div>
-      <h2 class="two-tone">Pipelines of agents. <span>Described once, run on their own.</span></h2>
-      <p class="night__lead">A factory is a pipeline Paw runs in the background, started by a schedule, a watched command, a webhook or a file change. Write the YAML yourself, or ask Paw Agent to write it.</p>
-
-      <div class="factory">
-        <div class="code">
-          <div class="code__bar"><i></i><i></i><i></i><span>~/.paw/factories/create-release.yaml</span></div>
-<pre><span class="k">name</span>: <span class="s">Create Release</span>
-<span class="k">folder</span>: <span class="s">~/Developer/my-app</span>
-<span class="k">trigger</span>:
-  <span class="k">watch</span>: <span class="s">./new-commit.sh</span>   <span class="c"># a run for each new commit</span>
-  <span class="k">every</span>: <span class="s">30s</span>
-  <span class="k">fires</span>: <span class="s">each</span>
-<span class="k">nodes</span>:
-  - <span class="k">id</span>: <span class="s">bump</span>
-    <span class="k">title</span>: <span class="s">Bump the version and update the changelog</span>
-    <span class="k">prompt</span>: <span class="s">Bump the minor version and add a changelog entry.</span>
-  - <span class="k">id</span>: <span class="s">publish</span>
-    <span class="k">title</span>: <span class="s">Push to origin</span>
-    <span class="k">needs</span>: <span class="p">[bump]</span>
-    <span class="k">tools</span>: <span class="p">[shell]</span>
-    <span class="k">prompt</span>: <span class="s">Push the current branch to origin.</span></pre>
-        </div>
-        <ul class="points">
-          <li><b>Any shape.</b> Nodes run in order or side by side, join, branch on an earlier answer, and wait until a command succeeds.</li>
-          <li><b>Each node its own agent.</b> Its own model, skills, built-in tools and MCP servers.</li>
-          <li><b>They ask you.</b> A node can ask a question or wait for your approval, with a notification.</li>
-          <li><b>Watched like a plan.</b> A live graph shows every node's state, and a timeline shows where the time went.</li>
-        </ul>
+    <!-- the two other sides of Paw -->
+    <section class="grid features" id="more">
+      <div class="head reveal">
+        <h2 class="two-tone">And when one agent isn't enough. <span>Factories, on your Mac or a cluster.</span></h2>
       </div>
-
-      <img class="night__shot" src="{{ '/images/paw/layout.webp' | relative_url }}" alt="An unlocked factory graph: a box moved down, a line routed with two right angles, then undone and redone" width="960" height="559" loading="lazy">
-      <a class="night__link" href="https://github.com/reevik/Paw/blob/main/docs/factories.md">Read the factory format →</a>
-      <a class="night__link" style="margin-left:24px" href="{{ '/agents-at-scale/' | relative_url }}">Run them on Kubernetes →</a>
+      <a class="card feature reveal" href="{{ '/factories/' | relative_url }}" style="text-decoration:none">
+        <div class="feature__media"><img src="{{ '/images/paw/factory-run.webp' | relative_url }}" alt="A customer-replies factory runs: Sort the email, then Look up the account and Find the right docs side by side, then Draft the reply and Send it" width="960" height="559" loading="lazy"></div>
+        <div class="feature__text">
+          <h3 class="two-tone">Factories. <span>Pipelines of agents, designed and described.</span></h3>
+          <p>Draw the pipeline in the factory view or write it in YAML. Triggers start runs on their own, and nodes ask you when they need you. <u>Explore Factories →</u></p>
+        </div>
+      </a>
+      <a class="card feature reveal" href="{{ '/agents-at-scale/' | relative_url }}" style="text-decoration:none">
+        <div class="feature__media feature__media--fit"><img src="{{ '/images/paw/substrate.webp' | relative_url }}" alt="Paw's Substrate tab: workers, templates, a chart of actors and the activity of a factory run on a cluster" width="2000" height="1223" loading="lazy"></div>
+        <div class="feature__text">
+          <h3 class="two-tone">Agents at Scale. <span>Factories on Kubernetes.</span></h3>
+          <p>Deploy a factory to a cluster and every node runs in its own Agent Substrate sandbox, as many runs as your workers hold. <u>Explore Agents at Scale →</u></p>
+        </div>
+      </a>
     </section>
 
     <!-- free -->
