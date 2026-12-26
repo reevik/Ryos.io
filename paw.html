@@ -44,8 +44,8 @@ permalink: /
         </div>
         <p class="hero__meta">Free &amp; open source · MIT · Universal app for Apple&nbsp;silicon and Intel</p>
       </div>
-      <div class="card hero__visual" aria-hidden="true">
-        <img src="{{ '/images/paw/grafana-hero.webp' | relative_url }}" alt="" width="2000" height="1061">
+      <div class="card hero__visual hero__visual--whole" aria-hidden="true">
+        <img src="{{ '/images/paw/multiplexer-hero.webp' | relative_url }}" alt="" width="1501" height="899">
       </div>
     </div>
 
@@ -82,9 +82,10 @@ permalink: /
         </div>
       </div>
       <div class="slides__ctrl">
-        <button class="slides__dot" type="button" aria-label="Show slide 1: Meet Paw" aria-current="true"></button>
-        <button class="slides__dot" type="button" aria-label="Show slide 2: Factories"></button>
-        <button class="slides__dot" type="button" aria-label="Show slide 3: Agents at Scale"></button>
+        <!-- slide 1 lasts as long as its animation (20.3 s); a round of all three is twice that, so it starts over whenever slide 1 comes back -->
+        <button class="slides__dot" type="button" style="--slide-time: 20.3s" aria-label="Show slide 1: Meet Paw" aria-current="true"></button>
+        <button class="slides__dot" type="button" style="--slide-time: 10.15s" aria-label="Show slide 2: Factories"></button>
+        <button class="slides__dot" type="button" style="--slide-time: 10.15s" aria-label="Show slide 3: Agents at Scale"></button>
         <button class="slides__pause" type="button" aria-label="Pause the slides">
           <svg class="i-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx=".8"/><rect x="7.4" y="1.5" width="2.6" height="9" rx=".8"/></svg>
           <svg class="i-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z"/></svg>
@@ -166,7 +167,7 @@ permalink: /
     <!-- features -->
     <section class="grid features">
       <article class="card feature reveal">
-        <div class="feature__media feature__media--whole"><img src="{{ '/images/paw/multiplexer-demo.webp' | relative_url }}" alt="Panes in one Paw window: ls runs in the shell, /open shows the folder in the File Browser beside it, notes.md is dragged into docs, ls docs finds it there, the Editor opens it in a third pane, a line is added and saved, and cat shows the new line in the shell" width="1200" height="701" loading="lazy"></div>
+        <div class="feature__media"><img src="{{ '/images/paw/multiplexer.webp' | relative_url }}" alt="An agent works in one pane while git status runs in a split beside it and a second agent sums up pull requests below" width="960" height="600" loading="lazy"></div>
         <div class="feature__text">
           <h3 class="two-tone">Tabs and split panes. <span>Every tab its own session.</span></h3>
           <p>Split side by side with <kbd>⌘D</kbd> or stacked with <kbd>⌘⇧D</kbd>, switch tabs within a pane, and keep related tabs in groups.</p>
