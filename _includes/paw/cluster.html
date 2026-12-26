@@ -1,0 +1,36 @@
+<div class="ks">
+  <div class="ks__bar"><i></i><i></i><i></i><span>Factory “release” on a cluster</span><em>context: paw</em></div>
+  <div class="ks__body">
+    <div>
+      <div class="ks__label">One run · one sandbox per node</div>
+      <div class="ks__flow"><b class="done">plan ✓</b><s>→</s><b class="run">build</b><s>→</s><b>review</b><s>→</s><b>publish</b></div>
+    </div>
+    <div>
+      <div class="ks__label">Workers</div>
+      <div class="ks__pools">
+        <div class="ks__pool">
+          <header>worker-a <span>3 / 8 CPU</span></header>
+          <div class="ks__actor"><i></i>release · build</div>
+          <div class="ks__actor"><i></i>nightly · scan</div>
+        </div>
+        <div class="ks__pool">
+          <header>worker-b <span>2 / 8 CPU</span></header>
+          <div class="ks__actor ask"><i></i>deps · approve<small>needs you</small></div>
+          <div class="ks__actor nap"><i></i>docs · write</div>
+          <div class="ks__actor new"><i></i>triage · label</div>
+        </div>
+        <div class="ks__pool">
+          <header>worker-c <span>1 / 8 CPU</span></header>
+          <div class="ks__actor sleep"><i></i>support · ask<small>asleep</small></div>
+          <div class="ks__actor"><i></i>tests · flaky</div>
+        </div>
+      </div>
+    </div>
+    <div class="ks__log">
+      <div><time>12:04:11</time><b>release · plan</b> finished, sandbox deleted</div>
+      <div><time>12:04:12</time><b>release · build</b> started from the plan's commits</div>
+      <div><time>12:04:26</time><b>deps · approve</b> waits for your approval, sandbox asleep</div>
+      <div><time>12:04:40</time><b>triage · label</b> started on worker-b</div>
+    </div>
+  </div>
+</div>

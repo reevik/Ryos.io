@@ -49,11 +49,11 @@ jobs:
       - name: Sanity-check the build
         # A Jekyll build can "succeed" and still produce nothing useful. Deploying
         # that over a working site is how a site goes blank, so check first.
-        # The site is the Paw product page plus Impressum and Privacy, so this
+        # The site is the Paw pages plus Impressum and Privacy, so this
         # names the files that must exist rather than counting pages. Add new
         # pages here, and to the live check below.
         run: |
-          for page in index.html impressum/index.html privacy/index.html .htaccess images/paw/factories.webp; do
+          for page in index.html agents-at-scale/index.html impressum/index.html privacy/index.html .htaccess images/paw/factories.webp; do
             test -s "_site/$page" || { echo "::error::missing _site/$page"; exit 1; }
           done
           grep -q "Meet Paw" _site/index.html || { echo "::error::index.html is not the Paw page"; exit 1; }
@@ -104,7 +104,7 @@ jobs:
 
       - name: Verify the live site
         run: |
-          for path in / /impressum/ /privacy/; do
+          for path in / /agents-at-scale/ /impressum/ /privacy/; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "https://${SITE}${path}")
             echo "$code  $path"
             [ "$code" = "200" ] || { echo "::error::${path} returned $code"; exit 1; }

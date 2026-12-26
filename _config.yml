@@ -60,3 +60,6 @@ exclude:
 # Jekyll skips dotfiles; the .htaccess sets the HTML cache policy on the server.
 include:
   - .htaccess
+
+# The Paw release the download buttons name. Update it with each release.
+paw_version: 1.11.0

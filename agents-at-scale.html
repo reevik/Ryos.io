@@ -1,0 +1,206 @@
+---
+layout: null
+permalink: /agents-at-scale/
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agents at Scale · Paw factories on Kubernetes</title>
+  <meta name="description" content="Design a Paw factory on your Mac and let a Kubernetes cluster run it, with every node in its own Agent Substrate sandbox. Sandboxes sleep while they wait for you, files travel with Git, and the network stays closed.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" type="image/png" href="{{ '/images/paw/icon.png' | relative_url }}">
+  <meta property="og:title" content="Agents at Scale · Paw factories on Kubernetes">
+  <meta property="og:description" content="Design a factory on your Mac. Run it on a cluster, one sandbox per node.">
+  <meta property="og:image" content="{{ '/images/paw/factories.webp' | absolute_url }}">
+  <!-- Self-contained on purpose: system fonts, inline CSS and our own images.
+       The only third party is Plausible's cookieless statistics script. -->
+  <style>
+{% include paw/styles.css %}
+  </style>
+{% include plausible.html %}
+</head>
+<body>
+
+{% include paw/nav.html %}
+
+  <main class="wrap" id="top">
+
+    <!-- hero -->
+    <section class="grid hero">
+      <div class="card card--soft hero__intro">
+        <span class="badge">Prototype · Paw {{ site.paw_version }}</span>
+        <h1 class="two-tone">Agents at scale.<br><span>Paw factories on Kubernetes.</span></h1>
+        <p class="hero__lead">Design a factory on your Mac, then let a cluster run it: every node in its own Agent Substrate sandbox, as many runs at once as your workers hold. Paw doesn't have to be open.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--dark" href="https://github.com/reevik/Paw/tree/main/cluster">Read the cluster guide</a>
+          <a class="btn btn--soft" href="https://github.com/reevik/Paw/releases/latest">Download Paw</a>
+        </div>
+        <p class="hero__meta">Kubernetes · Agent Substrate · Free &amp; open source</p>
+      </div>
+      <div class="card hero__visual hero__visual--cluster" aria-hidden="true">
+{% include paw/cluster.html %}
+      </div>
+    </section>
+
+    <!-- statement -->
+    <section class="card statement reveal">
+      <h2 class="two-tone">Design on your Mac. <span>Run on the cluster.</span></h2>
+      <p>A factory is the same YAML file either way. Deploy it from Paw, or apply it as a <code>Factory</code> resource, and Paw's operator runs its graph inside Kubernetes, with a fresh sandbox for each node and run.</p>
+    </section>
+
+    <!-- three steps -->
+    <section class="grid steps">
+      <article class="card mini reveal">
+        <div class="step__n">01 · DESIGN</div>
+        <h3>Build it where you work</h3>
+        <p>Draw and test the factory on your Mac, as always: nodes, models, questions and approvals, with each node's session live.</p>
+      </article>
+      <article class="card mini reveal">
+        <div class="step__n">02 · DEPLOY</div>
+        <h3>Deploy to cluster</h3>
+        <p>One button in the factory's view. Paw says what will be different in the cluster, asks, then writes the <code>Factory</code> resource.</p>
+      </article>
+      <article class="card mini reveal">
+        <div class="step__n">03 · WATCH</div>
+        <h3>Answer from anywhere</h3>
+        <p>Connect Paw's window to the cluster and its factories open like local ones: the diagram, live sessions, questions to answer, Run, Stop and Retry.</p>
+      </article>
+    </section>
+
+    <!-- what the cluster gives -->
+    <section class="grid minis">
+      <div class="head reveal">
+        <h2 class="two-tone">Built for agents <span>nobody is watching.</span></h2>
+        <p>Paw hands each node to <a href="https://github.com/agent-substrate/substrate">Agent Substrate</a>, which runs sandboxes on a pool of workers, puts them to sleep and wakes them where they were.</p>
+      </div>
+      <article class="card mini reveal">
+        <div class="mini__glyph" aria-hidden="true">▢</div>
+        <h3>A sandbox per node</h3>
+        <p>New for each run, kept through the node's loops and retries, and deleted as soon as the node is done with it.</p>
+      </article>
+      <article class="card mini reveal">
+        <div class="mini__glyph" aria-hidden="true">☾</div>
+        <h3>Asleep while it waits</h3>
+        <p>A question or an approval puts the sandbox to sleep. It takes up no worker until you answer, then goes on where it was.</p>
+      </article>
+      <article class="card mini reveal">
+        <div class="mini__glyph" aria-hidden="true">⑂</div>
+        <h3>Files travel with Git</h3>
+        <p>Each node starts from the commits of the nodes it needs. When those conflict, it settles the conflict first.</p>
+      </article>
+      <article class="card mini reveal">
+        <div class="mini__glyph" aria-hidden="true">⊘</div>
+        <h3>A closed network</h3>
+        <p>A node reaches its model and the hosts the factory lists, nothing else.</p>
+      </article>
+      <article class="card mini reveal">
+        <div class="mini__glyph" aria-hidden="true">✱</div>
+        <h3>Sign-ins it can't read</h3>
+        <p>The gateway adds tokens to requests on their way out. The sandbox only ever holds a placeholder, so an agent can use a sign-in but never see it.</p>
+      </article>
+      <article class="card mini reveal">
+        <div class="mini__glyph" aria-hidden="true">↻</div>
+        <h3>Back after a crash</h3>
+        <p>A crashed sandbox is replaced, twice at most, and the node starts over from its inputs.</p>
+      </article>
+    </section>
+
+    <!-- harness -->
+    <section class="night reveal" id="harness">
+      <div class="eyebrow">Harness</div>
+      <h2 class="two-tone">What a sandbox has, <span>written in the factory.</span></h2>
+      <p class="night__lead">On your Mac a node uses what's installed. On a cluster its sandbox starts almost empty, and <code style="background:rgba(255,255,255,.08)">harness:</code> says what it needs, for every node or for one. Right-click a node in the diagram to edit its harness without opening the file.</p>
+
+      <div class="factory">
+        <div class="code">
+          <div class="code__bar"><i></i><i></i><i></i><span>release.yaml</span></div>
+<pre><span class="k">harness</span>:
+  <span class="k">packages</span>: <span class="p">[github-cli, nodejs, npm]</span>  <span class="c"># Alpine packages</span>
+  <span class="k">setup</span>: <span class="s">npm ci</span>                        <span class="c"># before the agent starts</span>
+  <span class="k">egress</span>: <span class="p">[registry.npmjs.org]</span>         <span class="c"># hosts it may reach</span>
+  <span class="k">secrets</span>: <span class="p">[github]</span>                     <span class="c"># sign-ins, by name</span>
+<span class="k">nodes</span>:
+  - <span class="k">id</span>: <span class="s">review</span>
+    <span class="k">harness</span>: { <span class="k">setup</span>: <span class="s">""</span>, <span class="k">secrets</span>: <span class="p">[]</span> }  <span class="c"># this node: none</span></pre>
+        </div>
+        <ul class="points">
+          <li><b>Packages, installed once.</b> The cluster installs a list one time and starts every later sandbox from that state.</li>
+          <li><b>A setup command</b> runs in each new sandbox after the project is there, like <code style="background:rgba(255,255,255,.08)">npm ci</code>.</li>
+          <li><b>Hosts by name.</b> <code style="background:rgba(255,255,255,.08)">api.example.com</code>, or everything under <code style="background:rgba(255,255,255,.08)">*.example.com</code>. Without them a node reaches only its model.</li>
+          <li><b>Secrets by name.</b> Whoever runs the cluster sets them up once. Never write a token into the file.</li>
+        </ul>
+      </div>
+      <a class="night__link" href="https://github.com/reevik/Paw/blob/main/docs/factories.md#harness">Read about the harness →</a>
+    </section>
+
+    <!-- in Paw's window -->
+    <section class="grid minis">
+      <div class="head reveal">
+        <h2 class="two-tone">The cluster, <span>inside Paw's window.</span></h2>
+        <p>Paw goes through your own <code>kubectl</code> and keeps no credentials, only the context's name. Closing Paw stops nothing in the cluster.</p>
+      </div>
+      <article class="card mini reveal">
+        <div class="mini__glyph" aria-hidden="true">⇄</div>
+        <h3>Connect to a Cluster…</h3>
+        <p>Pick a kubectl context in the Factories tab. The cluster's factories get a section of their own, and each node says whether its sandbox is working or asleep.</p>
+      </article>
+      <article class="card mini reveal">
+        <div class="mini__glyph" aria-hidden="true">▤</div>
+        <h3>The Substrate tab</h3>
+        <p>Worker pools, sandboxes running or asleep, templates and what happened. Paw Agent can read it too: “is a worker free?”, “why did that sandbox crash?”</p>
+      </article>
+      <article class="card mini reveal">
+        <div class="mini__glyph" aria-hidden="true">☸</div>
+        <h3>The Kubernetes tab</h3>
+        <p>A cluster's resources, their logs and events, and a YAML editor. Paw Agent can propose a change; you see the difference and decide. Secrets stay hidden.</p>
+      </article>
+    </section>
+
+    <!-- from a terminal -->
+    <section class="card term-card reveal">
+      <h2 class="two-tone">Or from a terminal. <span>Kubernetes all the way.</span></h2>
+      <p>A factory is a resource like any other. Apply it, start a run, follow it and answer its questions with <code>paw-cluster</code>.</p>
+      <div class="code">
+        <div class="code__bar"><i></i><i></i><i></i><span>~/Paw/cluster</span></div>
+<pre><span class="c">$</span> kubectl --context paw apply -f examples/greeter.yaml
+<span class="c">factory.paw.dev/greeter created</span>
+<span class="c">$</span> ./paw-cluster run greeter
+<span class="c">$</span> ./paw-cluster watch last
+<span class="c">$</span> ./paw-cluster answer last plan <span class="s">"Ada"</span></pre>
+      </div>
+    </section>
+
+    <!-- status -->
+    <section class="card card--soft status reveal">
+      <h2 class="two-tone">A prototype, out in the open. <span>Here's what it needs today.</span></h2>
+      <ul>
+        <li><b>A Kubernetes cluster</b> with Agent Substrate installed, and a registry the cluster can pull from.</li>
+        <li><b>Paw Agent</b> is the only agent a harness can name so far.</li>
+        <li><b>The operator's API</b> has no sign-in of its own: keep it in a cluster you trust.</li>
+        <li><b>A restart of the operator</b> interrupts working runs. Retry goes on from the node that was working.</li>
+      </ul>
+      <a href="https://github.com/reevik/Paw/tree/main/cluster#limits">All limits and the install steps →</a>
+    </section>
+
+    <!-- final call -->
+    <section class="card cta reveal">
+      <img src="{{ '/images/paw/icon.png' | relative_url }}" alt="" width="84" height="84">
+      <h2 class="two-tone">Your factories, <span>at cluster scale.</span></h2>
+      <div class="hero__ctas">
+        <a class="btn btn--dark" href="https://github.com/reevik/Paw/releases/latest">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>
+          Download for macOS <span class="ver">v{{ site.paw_version }}</span>
+        </a>
+        <a class="btn btn--soft" href="{{ '/' | relative_url }}">More about Paw</a>
+      </div>
+    </section>
+
+  </main>
+
+{% include paw/footer.html %}
+
+{% include paw/script.html %}
+</body>
+</html>

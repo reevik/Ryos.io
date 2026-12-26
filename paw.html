@@ -17,264 +17,20 @@ permalink: /
   <!-- Self-contained on purpose: system fonts, inline CSS and our own images.
        The only third party is Plausible's cookieless statistics script. -->
   <style>
-    :root {
-      --page: #f2f1ee;
-      --card: #ffffff;
-      --card-soft: #e9e8e4;
-      --ink: #121214;
-      --muted: #85858a;
-      --line: #dddcd7;
-      --night: #0c0c0e;
-      --night-card: #17171a;
-      --night-line: #2a2a2f;
-      --night-muted: #8d8d94;
-      --accent: #c9431c;
-      --radius: 22px;
-      --gap: 10px;
-      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
-      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-    body {
-      margin: 0; background: var(--page); color: var(--ink);
-      font: 17px/1.5 var(--sans); -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-    img { display: block; max-width: 100%; height: auto; }
-    a { color: inherit; }
-    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--gap); }
-
-    /* ---- nav ---- */
-    .nav {
-      position: sticky; top: 0; z-index: 20;
-      background: color-mix(in srgb, var(--page) 82%, transparent);
-      -webkit-backdrop-filter: saturate(1.6) blur(16px); backdrop-filter: saturate(1.6) blur(16px);
-      border-bottom: 1px solid transparent; transition: border-color .2s;
-    }
-    .nav.is-scrolled { border-bottom-color: var(--line); }
-    .nav__inner { display: flex; align-items: center; gap: 28px; height: 60px; padding: 0 22px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; text-decoration: none; letter-spacing: -.01em; }
-    .brand img { width: 26px; height: 26px; }
-    .nav__links { display: flex; gap: 26px; margin-left: auto; font-size: 15px; }
-    .nav__links a { text-decoration: none; color: #3a3a3f; }
-    .nav__links a:hover { color: var(--ink); }
-
-    /* ---- buttons ---- */
-    .btn {
-      display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px;
-      border-radius: 999px; font: 500 15px/1 var(--sans); text-decoration: none; white-space: nowrap;
-      transition: transform .15s ease, background .15s ease;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn--dark { background: var(--ink); color: #fff; }
-    .btn--dark:hover { background: #000; }
-    .btn--soft { background: var(--card-soft); color: var(--ink); }
-    .btn--soft:hover { background: #dfded9; }
-    .btn--light { background: #fff; color: var(--ink); }
-    .btn--sm { height: 36px; padding: 0 16px; font-size: 14px; }
-    .btn .ver { font: 12px/1 var(--mono); opacity: .55; }
-    .btn svg { width: 16px; height: 16px; flex: none; }
-
-    /* ---- cards & grid ---- */
-    .grid { display: grid; gap: var(--gap); margin-bottom: var(--gap); }
-    .card { background: var(--card); border-radius: var(--radius); overflow: hidden; position: relative; }
-    main > .card { margin-bottom: var(--gap); }   /* cards outside a .grid get the same gap */
-    .card--soft { background: var(--card-soft); }
-    .card--night { background: var(--night); color: #f4f4f5; }
-
-    h1, h2, h3 { margin: 0; font-weight: 500; letter-spacing: -.025em; }
-    .two-tone span { color: var(--muted); }
-    .card--night .two-tone span, .night .two-tone span { color: var(--night-muted); }
-
-    /* ---- hero ---- */
-    .hero { grid-template-columns: minmax(0, 11fr) minmax(0, 13fr); margin-top: var(--gap); }
-    .hero__intro { padding: 56px 48px 44px; display: flex; flex-direction: column; justify-content: flex-end; min-height: 620px; }
-    .hero__intro .btn--soft { background: #dcdbd6; }
-    .hero__intro .btn--soft:hover { background: #d2d1cb; }
-    .hero__icon { width: 92px; height: 92px; margin-bottom: 28px; filter: drop-shadow(0 12px 24px rgba(0,0,0,.18)); }
-    .hero h1 { font-size: clamp(34px, 3.3vw, 46px); line-height: 1.06; }
-    .hero__lead { margin: 22px 0 30px; color: #4d4d52; max-width: 30em; }
-    .hero__ctas { display: flex; flex-wrap: wrap; gap: 10px; }
-    .hero__meta { margin-top: 22px; font: 13px/1.5 var(--mono); color: var(--muted); }
-    .hero__visual {
-      background:
-        radial-gradient(110% 75% at 100% 0%, rgba(120, 140, 255, .45), transparent 58%),
-        radial-gradient(90% 70% at 0% 100%, rgba(201, 67, 28, .42), transparent 62%),
-        radial-gradient(70% 55% at 75% 100%, rgba(190, 110, 255, .32), transparent 70%),
-        #101013;
-      display: flex; align-items: center; justify-content: flex-start; padding: 48px 0 48px 44px;
-    }
-    .hero__visual::before {           /* the icon's iridescent rim, as the card's edge */
-      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
-      background: conic-gradient(from 210deg, #7c8cff, #c27bff, #ff8fb1, #ffd27a, #7cf2d0, #7c8cff);
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor; mask-composite: exclude; opacity: .55;
-    }
-    .hero__visual img {
-      width: 125%; max-width: none;   /* the image carries its own window shadow */
-    }
-
-    /* ---- statement with rotating word ---- */
-    .statement { padding: 72px 48px; }
-    .statement h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.1; max-width: 18em; }
-    .rotor { display: inline-grid; color: var(--accent); }
-    .rotor > span { grid-area: 1 / 1; opacity: 0; transform: translateY(.35em); filter: blur(6px); transition: opacity .5s, transform .5s, filter .5s; white-space: nowrap; }
-    .rotor > span.is-on { opacity: 1; transform: none; filter: none; }
-    .statement p { margin: 26px 0 0; max-width: 34em; color: #4d4d52; font-size: 19px; }
-
-    /* ---- real UI spotlight ---- */
-    .spot { padding: 64px 48px 0; margin-bottom: var(--gap); }
-    .spot__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: end; }
-    .spot h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.1; }
-    .spot__lead { margin: 22px 0 0; color: #4d4d52; font-size: 18px; max-width: 34em; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-    .chips li { font: 13px/1 var(--mono); padding: 8px 12px; border-radius: 999px; background: var(--page); color: #3a3a3f; }
-    .chips .chips__label { background: none; padding-left: 0; color: var(--muted); }
-    .spot__shot { margin: 28px -24px 0; width: calc(100% + 48px); max-width: none; }
-
-    /* ---- white-backed screenshots and the terminal mock ---- */
-    .feature__media.feature__media--light { background: #fff; padding: 8px 8px 0; aspect-ratio: 16 / 9.8; }
-    .feature__media.feature__media--light img { box-shadow: none; border-radius: 0; object-fit: contain; object-position: center bottom; }
-
-    .term { width: 100%; height: 100%; background: #1c1b19; border-radius: 10px 10px 0 0; box-shadow: 0 20px 50px rgba(0,0,0,.5); display: flex; flex-direction: column; overflow: hidden; font: 12.5px/1.65 var(--mono); color: #d7d4cc; }
-    .term__bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid #2c2b28; flex: none; }
-    .term__bar i { width: 10px; height: 10px; border-radius: 50%; }
-    .term__bar i:nth-child(1) { background: #ff5f57; } .term__bar i:nth-child(2) { background: #febc2e; } .term__bar i:nth-child(3) { background: #28c840; }
-    .term__tab { margin-left: 14px; font-size: 11.5px; color: #a9a59b; display: flex; align-items: center; gap: 6px; }
-    .term__tab::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3fb950; }
-    .term__body { position: relative; flex: 1; }
-    .term__frame { position: absolute; inset: 0; padding: 14px 18px; display: flex; flex-direction: column; opacity: 0; animation: term 12s infinite; white-space: pre; overflow: hidden; }
-    .term__frame:nth-child(2) { animation-delay: 4s; padding: 0; }
-    .term__frame:nth-child(3) { animation-delay: 8s; }
-    @keyframes term { 0%, 2% { opacity: 0; } 5%, 31% { opacity: 1; } 34%, 100% { opacity: 0; } }
-    .t-dim { color: #77736a; } .t-acc { color: #e8834f; } .t-ok { color: #7ee2a8; } .t-k { color: #c792ea; } .t-s { color: #c3e88d; } .t-f { color: #82aaff; }
-    .t-prompt { margin-top: auto; border: 1px solid #3a3833; border-radius: 8px; padding: 6px 10px; color: #77736a; }
-    .vim { flex: 1; display: flex; flex-direction: column; padding: 10px 0 0; }
-    .vim__lines { flex: 1; padding: 0 14px; }
-    .vim__lines b { display: inline-block; width: 2.2em; color: #5c5a53; font-weight: 400; text-align: right; margin-right: 1em; }
-    .vim__status { display: flex; gap: 12px; background: #2c2b28; padding: 2px 14px; color: #a9a59b; }
-    .vim__status .mode { background: #e8834f; color: #1c1b19; padding: 0 8px; margin-left: -14px; font-weight: 600; }
-    .vim__cmd { padding: 2px 14px 6px; }
-
-    /* ---- feature cards ---- */
-    .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .feature { display: flex; flex-direction: column; }
-    .feature__media { background: radial-gradient(80% 60% at 50% 0%, #26262c, var(--night) 70%); padding: 28px 28px 0; display: flex; align-items: flex-end; justify-content: center; aspect-ratio: 16 / 9.8; }
-    .feature__media img { width: 100%; height: 100%; object-fit: cover; object-position: top left; border-radius: 10px 10px 0 0; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
-    .feature__text { padding: 30px 32px 34px; }
-    .feature h3 { font-size: 24px; line-height: 1.22; }
-    .feature p { margin: 12px 0 0; color: #4d4d52; font-size: 16px; max-width: 32em; }
-    code { font: .88em/1 var(--mono); padding: 2px 5px; border-radius: 5px; background: rgba(0,0,0,.055); }
-    kbd { font: 13px/1 var(--mono); padding: 2px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; background: #fafaf8; }
-
-    .minis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .mini { padding: 30px 30px 34px; }
-    .mini__glyph { width: 40px; height: 40px; border-radius: 12px; background: var(--page); display: grid; place-items: center; margin-bottom: 26px; font: 18px/1 var(--mono); }
-    .mini h3 { font-size: 20px; }
-    .mini p { margin: 8px 0 0; color: #4d4d52; font-size: 15.5px; }
-
-    /* ---- factories (night section) ---- */
-    .night { background: var(--night); color: #f4f4f5; border-radius: var(--radius); padding: 80px 48px 48px; margin-bottom: var(--gap); }
-    .eyebrow { font: 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
-    .night h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.1; max-width: 15em; }
-    .night__lead { margin: 22px 0 0; color: #b4b4bb; max-width: 36em; font-size: 18px; }
-    .factory { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 28px; margin-top: 48px; align-items: start; }
-    .code { background: var(--night-card); border: 1px solid var(--night-line); border-radius: 16px; overflow: hidden; }
-    .code__bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; border-bottom: 1px solid var(--night-line); font: 12px/1 var(--mono); color: var(--night-muted); }
-    .code__bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3a40; }
-    .code__bar i:nth-child(1) { background: #ff5f57; } .code__bar i:nth-child(2) { background: #febc2e; } .code__bar i:nth-child(3) { background: #28c840; }
-    .code__bar span { margin-left: 10px; }
-    .code pre { margin: 0; padding: 20px 22px; overflow-x: auto; font: 13.5px/1.7 var(--mono); color: #e6e6ea; }
-    .code .k { color: #8fb4ff; } .code .s { color: #f1c27d; } .code .c { color: #6b6b74; } .code .p { color: #c792ea; }
-    .points { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
-    .points li { padding-left: 18px; position: relative; color: #b4b4bb; font-size: 16px; }
-    .points li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-    .points b { color: #f4f4f5; font-weight: 500; }
-    .night__shot { margin-top: 40px; border-radius: 14px; border: 1px solid var(--night-line); }
-    .night__link { display: inline-block; margin-top: 28px; color: #f4f4f5; font-size: 15px; text-underline-offset: 3px; }
-
-    /* ---- free / open / yours ---- */
-    .free { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .free__head { grid-column: 1 / -1; padding: 64px 48px 8px; background: transparent; }
-    .free__head h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.1; }
-    .free .mini h3 { font-size: 22px; }
-
-    /* ---- final call ---- */
-    .cta { padding: 84px 48px; text-align: center; display: flex; flex-direction: column; align-items: center; }
-    .cta img { width: 84px; height: 84px; margin-bottom: 26px; filter: drop-shadow(0 12px 24px rgba(0,0,0,.18)); }
-    .cta h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.1; }
-    .cta .hero__ctas { justify-content: center; margin-top: 30px; }
-
-    /* ---- footer ---- */
-    .foot { display: flex; align-items: center; gap: 22px; padding: 28px 22px 40px; font: 13px/1 var(--mono); color: var(--muted); }
-    .foot__rule { flex: 1; height: 1px; background: var(--line); }
-    .foot a { text-decoration: none; color: #4d4d52; }
-    .foot a:hover { color: var(--ink); }
-    .foot .brand { font: 600 15px/1 var(--sans); color: var(--ink); }
-    .foot .brand img { width: 20px; height: 20px; }
-
-    /* ---- reveal on scroll ---- */
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.is-in { opacity: 1; transform: none; }
-
-    @media (max-width: 960px) {
-      .hero, .features, .factory, .spot__head { grid-template-columns: minmax(0, 1fr); }
-      .spot__head { gap: 24px; }
-      .spot { padding: 48px 28px 0; }
-      .spot__shot { margin: 24px -16px 0; width: calc(100% + 32px); }
-      .hero__intro { min-height: 0; padding: 48px 28px 36px; }
-      .hero__visual { padding: 40px 0 0 28px; }
-      .minis, .free { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .statement, .night, .cta { padding-left: 28px; padding-right: 28px; }
-      .free__head { padding: 48px 28px 4px; }
-      .nav__links { display: none; }
-      .nav__inner .btn { margin-left: auto; }
-    }
-    @media (max-width: 620px) {
-      :root { --gap: 8px; }
-      .wrap { padding: 0 8px; }
-      .minis, .free { grid-template-columns: minmax(0, 1fr); }
-      .hero__intro, .statement, .night, .cta, .mini, .spot { padding-left: 22px; padding-right: 22px; }
-      .term { font-size: 10.5px; }
-      .feature__media:has(.term) { aspect-ratio: 4 / 3.3; }
-      .feature__text { padding: 24px 22px 28px; }
-      .feature__media { padding: 18px 18px 0; }
-      .night { padding-top: 56px; }
-      .foot { flex-wrap: wrap; gap: 14px 18px; }
-      .foot__rule { display: none; }
-      .nav__inner { padding: 0 14px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .reveal, .rotor > span, .btn { transition: none; }
-      .term__frame { animation: none; } .term__frame:nth-child(2) { opacity: 1; }
-      .reveal { opacity: 1; transform: none; }
-    }
+{% include paw/styles.css %}
   </style>
 {% include plausible.html %}
 </head>
 <body>
 
-  <header class="nav" id="nav">
-    <div class="wrap">
-      <div class="nav__inner">
-        <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/images/logo/ryos-mark.png' | relative_url }}" alt="" width="26" height="26">ryos.io</a>
-        <nav class="nav__links" aria-label="Sections">
-          <a href="#features">Features</a>
-          <a href="#factories">Factories</a>
-          <a href="https://github.com/reevik/Paw#readme">Docs</a>
-          <a href="https://github.com/reevik/Paw">GitHub</a>
-        </nav>
-        <a class="btn btn--dark btn--sm" href="https://github.com/reevik/Paw/releases/latest">Download</a>
-      </div>
-    </div>
-  </header>
+{% include paw/nav.html %}
 
   <main class="wrap" id="top">
 
-    <!-- hero -->
-    <section class="grid hero">
+    <!-- hero: two slides that move on their own (pause button for anyone who wants them still) -->
+    <section class="slides" id="slides" aria-roledescription="carousel" aria-label="Paw">
+      <div class="slides__track">
+        <div class="grid hero slide" role="group" aria-roledescription="slide" aria-label="1 of 2: Meet Paw">
       <div class="card card--soft hero__intro">
         <img class="hero__icon" src="{{ '/images/paw/icon.png' | relative_url }}" alt="Paw app icon" width="92" height="92">
         <h1 class="two-tone">Meet Paw.<br><span>An agent OS and multiplexer.</span></h1>
@@ -282,7 +38,7 @@ permalink: /
         <div class="hero__ctas">
           <a class="btn btn--dark" href="https://github.com/reevik/Paw/releases/latest">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>
-            Download for macOS <span class="ver">v1.8.0</span>
+            Download for macOS <span class="ver">v{{ site.paw_version }}</span>
           </a>
           <a class="btn btn--soft" href="https://github.com/reevik/Paw">View source</a>
         </div>
@@ -290,6 +46,32 @@ permalink: /
       </div>
       <div class="card hero__visual" aria-hidden="true">
         <img src="{{ '/images/paw/factories.webp' | relative_url }}" alt="" width="2000" height="1227">
+      </div>
+    </div>
+
+        <div class="grid hero slide" role="group" aria-roledescription="slide" aria-label="2 of 2: Agents at Scale">
+          <div class="card card--soft hero__intro">
+            <span class="badge">New · Prototype</span>
+            <h2 class="two-tone hero__title">Agents at scale.<br><span>Factories on Kubernetes.</span></h2>
+            <p class="hero__lead">Design a factory on your Mac, then let a cluster run it: every node in its own Agent Substrate sandbox, as many runs as your workers hold. Paw doesn't have to be open.</p>
+            <div class="hero__ctas">
+              <a class="btn btn--dark" href="{{ '/agents-at-scale/' | relative_url }}">Explore Agents at Scale</a>
+              <a class="btn btn--soft" href="https://github.com/reevik/Paw/tree/main/cluster">Cluster guide</a>
+            </div>
+            <p class="hero__meta">Kubernetes · Agent Substrate · Paw {{ site.paw_version }}</p>
+          </div>
+          <div class="card hero__visual hero__visual--cluster" aria-hidden="true">
+{% include paw/cluster.html %}
+          </div>
+        </div>
+      </div>
+      <div class="slides__ctrl">
+        <button class="slides__dot" type="button" aria-label="Show slide 1: Meet Paw" aria-current="true"></button>
+        <button class="slides__dot" type="button" aria-label="Show slide 2: Agents at Scale"></button>
+        <button class="slides__pause" type="button" aria-label="Pause the slides">
+          <svg class="i-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx=".8"/><rect x="7.4" y="1.5" width="2.6" height="9" rx=".8"/></svg>
+          <svg class="i-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z"/></svg>
+        </button>
       </div>
     </section>
 
@@ -478,6 +260,7 @@ permalink: /
 
       <img class="night__shot" src="{{ '/images/paw/layout.webp' | relative_url }}" alt="An unlocked factory graph: a box moved down, a line routed with two right angles, then undone and redone" width="960" height="559" loading="lazy">
       <a class="night__link" href="https://github.com/reevik/Paw/blob/main/docs/factories.md">Read the factory format →</a>
+      <a class="night__link" style="margin-left:24px" href="{{ '/agents-at-scale/' | relative_url }}">Run them on Kubernetes →</a>
     </section>
 
     <!-- free -->
@@ -509,7 +292,7 @@ permalink: /
       <div class="hero__ctas">
         <a class="btn btn--dark" href="https://github.com/reevik/Paw/releases/latest">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>
-          Download for macOS <span class="ver">v1.8.0</span>
+          Download for macOS <span class="ver">v{{ site.paw_version }}</span>
         </a>
         <a class="btn btn--soft" href="https://github.com/reevik/Paw/releases">All releases</a>
       </div>
@@ -517,47 +300,8 @@ permalink: /
 
   </main>
 
-  <footer class="wrap">
-    <div class="foot">
-      <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/images/logo/ryos-mark.png' | relative_url }}" alt="" width="20" height="20">ryos.io</a>
-      <span class="foot__rule"></span>
-      <a href="https://github.com/reevik/Paw">GitHub</a>
-      <a href="{{ '/impressum/' | relative_url }}">Impressum</a>
-      <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
-      <span>© {{ site.time | date: '%Y' }}</span>
-    </div>
-  </footer>
+{% include paw/footer.html %}
 
-  <script>
-    (function () {
-      var nav = document.getElementById("nav");
-      var onScroll = function () { nav.classList.toggle("is-scrolled", window.scrollY > 8); };
-      onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
-
-      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      // Reveal cards as they scroll into view.
-      var items = document.querySelectorAll(".reveal");
-      if (reduce || !("IntersectionObserver" in window)) {
-        items.forEach(function (el) { el.classList.add("is-in"); });
-      } else {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
-        }, { rootMargin: "0px 0px -8% 0px" });
-        items.forEach(function (el) { io.observe(el); });
-      }
-
-      // "One terminal for ..." cycles through what Paw holds.
-      var words = document.querySelectorAll(".rotor > span");
-      if (!reduce && words.length > 1) {
-        var i = 0;
-        setInterval(function () {
-          words[i].classList.remove("is-on");
-          i = (i + 1) % words.length;
-          words[i].classList.add("is-on");
-        }, 2200);
-      }
-    })();
-  </script>
+{% include paw/script.html %}
 </body>
 </html>

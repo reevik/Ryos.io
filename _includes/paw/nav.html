@@ -1,0 +1,15 @@
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <div class="nav__inner">
+        <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/images/logo/ryos-mark.png' | relative_url }}" alt="" width="26" height="26">ryos.io</a>
+        <nav class="nav__links" aria-label="Sections">
+          <a href="{{ '/#features' | relative_url }}">Features</a>
+          <a href="{{ '/#factories' | relative_url }}">Factories</a>
+          <a href="{{ '/agents-at-scale/' | relative_url }}"{% if page.url == '/agents-at-scale/' %} aria-current="page"{% endif %}>Agents at Scale</a>
+          <a href="https://github.com/reevik/Paw#readme">Docs</a>
+          <a href="https://github.com/reevik/Paw">GitHub</a>
+        </nav>
+        <a class="btn btn--dark btn--sm" href="https://github.com/reevik/Paw/releases/latest">Download</a>
+      </div>
+    </div>
+  </header>
