@@ -179,7 +179,7 @@
 
     /* ---- free / open / yours ---- */
     .free { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .free__head { grid-column: 1 / -1; padding: 64px 30px 8px; background: transparent; }
+    .free__head { grid-column: 1 / -1; padding: 64px 0 8px; background: transparent; }
     .free__head h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.1; }
     .free .mini h3 { font-size: 22px; }
 
@@ -238,7 +238,7 @@
     /* ---- Agents at Scale page ---- */
     .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .step__n { font: 13px/1 var(--mono); color: var(--accent); margin-bottom: 22px; letter-spacing: .1em; }
-    .head { grid-column: 1 / -1; padding: 64px 30px 8px; }   /* in line with the text of the cards below it */
+    .head { grid-column: 1 / -1; padding: 64px 0 8px; }   /* flush with the cards' edges below it */
     .head h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.1; }
     .head p { margin: 18px 0 0; color: #4d4d52; font-size: 18px; max-width: 36em; }
     .term-card { padding: 64px 48px 48px; }
@@ -266,7 +266,7 @@
       .hero__visual { padding: 40px 0 0 28px; }
       .minis, .free { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .statement, .night, .cta { padding-left: 28px; padding-right: 28px; }
-      .free__head, .head { padding: 48px 30px 4px; }
+      .free__head, .head { padding: 48px 0 4px; }
       .nav__inner { flex-wrap: wrap; height: auto; padding-top: 12px; row-gap: 6px; }
       .nav__links { order: 3; width: 100%; margin: 0; gap: 22px; padding: 0 0 10px; overflow-x: auto; white-space: nowrap; }
       .nav__ext, .nav__sep { display: none; }
@@ -284,7 +284,7 @@
       .hero__intro, .statement, .night, .cta, .mini, .spot { padding-left: 22px; padding-right: 22px; }
       .term { font-size: 10.5px; }
       .slides__ctrl { right: 14px; bottom: 14px; }
-      .head, .term-card, .status { padding-left: 22px; padding-right: 22px; }
+      .term-card, .status { padding-left: 22px; padding-right: 22px; }
       .feature__media:has(.term) { aspect-ratio: 4 / 3.3; }
       .feature__text { padding: 24px 22px 28px; }
       .feature__media { padding: 18px 18px 0; }
