@@ -13,7 +13,7 @@ permalink: /agents-at-scale/
   <link rel="icon" type="image/png" href="{{ '/images/paw/icon.png' | relative_url }}">
   <meta property="og:title" content="Agents at Scale · Paw factories on Kubernetes">
   <meta property="og:description" content="Design a factory on your Mac. Run it on a cluster, one sandbox per node.">
-  <meta property="og:image" content="{{ '/images/paw/factories.webp' | absolute_url }}">
+  <meta property="og:image" content="{{ '/images/paw/substrate.webp' | absolute_url }}">
   <!-- Self-contained on purpose: system fonts, inline CSS and our own images.
        The only third party is Plausible's cookieless statistics script. -->
   <style>
@@ -39,8 +39,8 @@ permalink: /agents-at-scale/
         </div>
         <p class="hero__meta">Kubernetes · Agent Substrate · Free &amp; open source</p>
       </div>
-      <div class="card hero__visual hero__visual--cluster" aria-hidden="true">
-{% include paw/cluster.html %}
+      <div class="card hero__visual">
+        <img src="{{ '/images/paw/substrate.webp' | relative_url }}" alt="Paw's Substrate tab for the cluster paw: two workers ready in the factories pool, seven templates, a chart of actors running and asleep, and the activity of a greeter run, where each node's actor is made, runs, sleeps and is deleted" width="2000" height="1223">
       </div>
     </section>
 
