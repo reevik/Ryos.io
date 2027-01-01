@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /
+permalink: /paw/
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -10,6 +10,8 @@ permalink: /
   <title>Paw · An agent OS and multiplexer</title>
   <meta name="description" content="Paw is a terminal multiplexer built for working with agents. Tabs and splits, a built-in agent on your own models, plans, factories and a shell in every tab. Free and open source for macOS.">
   <meta name="color-scheme" content="light">
+  <!-- reachable at /paw/ but kept out of search engines while ryos.io says "coming soon" -->
+  <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/png" href="{{ '/images/paw/icon.png' | relative_url }}">
   <meta property="og:title" content="Paw · An agent OS and multiplexer">
   <meta property="og:description" content="One terminal for your shell and your agents. Free and open source for macOS.">
@@ -55,7 +57,7 @@ permalink: /
             <h2 class="two-tone hero__title">Pipelines of agents.<br><span>Drawn as a diagram, written as YAML.</span></h2>
             <p class="hero__lead">Design a factory in Paw's graphical view or describe it in a file. Paw runs it in the background, started by a schedule, a webhook or a command, and asks you only when it needs you.</p>
             <div class="hero__ctas">
-              <a class="btn btn--dark" href="{{ '/factories/' | relative_url }}">Explore Factories</a>
+              <a class="btn btn--dark" href="{{ '/paw/factories/' | relative_url }}">Explore Factories</a>
               <a class="btn btn--soft" href="https://github.com/reevik/Paw/blob/main/docs/factories.md">Factory format</a>
             </div>
             <p class="hero__meta">Graphical editor · Factory language · Runs in the background</p>
@@ -71,7 +73,7 @@ permalink: /
             <h2 class="two-tone hero__title">Agents at scale.<br><span>Factories on Kubernetes.</span></h2>
             <p class="hero__lead">Design your business processes as factories on your computer, then let a cluster run them: every node in its own sandbox in the cluster, as many runs as your workers hold. Paw doesn't have to be open.</p>
             <div class="hero__ctas">
-              <a class="btn btn--dark" href="{{ '/agents-at-scale/' | relative_url }}">Explore Agents at Scale</a>
+              <a class="btn btn--dark" href="{{ '/paw/agents-at-scale/' | relative_url }}">Explore Agents at Scale</a>
               <a class="btn btn--soft" href="https://github.com/reevik/Paw/tree/main/cluster">Cluster guide</a>
             </div>
             <p class="hero__meta">Kubernetes · Agent Substrate · Paw {{ site.paw_version }}</p>
@@ -248,14 +250,14 @@ permalink: /
       <div class="head reveal">
         <h2 class="two-tone">And when one agent isn't enough. <span>Factories, on your Mac or a cluster.</span></h2>
       </div>
-      <a class="card feature reveal" href="{{ '/factories/' | relative_url }}" style="text-decoration:none">
+      <a class="card feature reveal" href="{{ '/paw/factories/' | relative_url }}" style="text-decoration:none">
         <div class="feature__media"><img src="{{ '/images/paw/factory-run.webp' | relative_url }}" alt="A customer-replies factory runs: Sort the email, then Look up the account and Find the right docs side by side, then Draft the reply and Send it" width="960" height="559" loading="lazy"></div>
         <div class="feature__text">
           <h3 class="two-tone">Factories. <span>Pipelines of agents, designed and described.</span></h3>
           <p>Draw the pipeline in the factory view or write it in YAML. Triggers start runs on their own, and nodes ask you when they need you. <u>Explore Factories →</u></p>
         </div>
       </a>
-      <a class="card feature reveal" href="{{ '/agents-at-scale/' | relative_url }}" style="text-decoration:none">
+      <a class="card feature reveal" href="{{ '/paw/agents-at-scale/' | relative_url }}" style="text-decoration:none">
         <div class="feature__media feature__media--fit"><img src="{{ '/images/paw/substrate.webp' | relative_url }}" alt="Paw's Substrate tab: workers, templates, a chart of actors and the activity of a factory run on a cluster" width="2000" height="1223" loading="lazy"></div>
         <div class="feature__text">
           <h3 class="two-tone">Agents at Scale. <span>Factories on Kubernetes.</span></h3>

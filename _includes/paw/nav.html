@@ -1,11 +1,11 @@
   <header class="nav" id="nav">
     <div class="wrap">
       <div class="nav__inner">
-        <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/images/logo/ryos-mark.png' | relative_url }}" alt="" width="26" height="26">ryos.io</a>
+        <a class="brand" href="{{ '/paw/' | relative_url }}"><img src="{{ '/images/logo/ryos-mark.png' | relative_url }}" alt="" width="26" height="26">ryos.io</a>
         <nav class="nav__links" aria-label="Paw">
-          <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Agent OS</a>
-          <a href="{{ '/factories/' | relative_url }}"{% if page.url == '/factories/' %} aria-current="page"{% endif %}>Factories</a>
-          <a href="{{ '/agents-at-scale/' | relative_url }}"{% if page.url == '/agents-at-scale/' %} aria-current="page"{% endif %}>Agents at Scale</a>
+          <a href="{{ '/paw/' | relative_url }}"{% if page.url == '/paw/' %} aria-current="page"{% endif %}>Agent OS</a>
+          <a href="{{ '/paw/factories/' | relative_url }}"{% if page.url == '/paw/factories/' %} aria-current="page"{% endif %}>Factories</a>
+          <a href="{{ '/paw/agents-at-scale/' | relative_url }}"{% if page.url == '/paw/agents-at-scale/' %} aria-current="page"{% endif %}>Agents at Scale</a>
           <span class="nav__sep" aria-hidden="true"></span>
           <a class="nav__ext" href="https://github.com/reevik/Paw#readme">Docs</a>
           <a class="nav__ext" href="https://github.com/reevik/Paw">GitHub</a>
